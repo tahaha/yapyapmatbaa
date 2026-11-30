@@ -5,6 +5,8 @@
  * İleride backend'e taşınabilir yapıda.
  */
 
+import { getPublished } from './publishedData.js';
+
 const storageKey = 'yapyapmatbaa_reviews_v1';
 const eventName = 'yapyapmatbaa-reviews-changed';
 
@@ -61,12 +63,12 @@ function normalizeReview(review) {
 // ---------------------------------------------------------------------------
 
 export function getReviews() {
-  if (typeof window === 'undefined') return clone(defaultReviews).map(normalizeReview);
+  if (typeof window === 'undefined') return clone(getPublished('reviews') ?? defaultReviews).map(normalizeReview);
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    return (Array.isArray(stored) && stored.length ? stored : clone(defaultReviews)).map(normalizeReview);
+    return (Array.isArray(stored) && stored.length ? stored : clone(getPublished('reviews') ?? defaultReviews)).map(normalizeReview);
   } catch {
-    return clone(defaultReviews).map(normalizeReview);
+    return clone(getPublished('reviews') ?? defaultReviews).map(normalizeReview);
   }
 }
 

@@ -2,13 +2,15 @@
  * Site İçerik Deposu (Site Content Store)
  *
  * Ana sayfadaki düzenlenebilir metinleri merkezi olarak yönetir.
- * Mevcut store pattern'ini (localStorage + CustomEvent) takip eder.
+ * Okuma sırası: admin taslağı (localStorage) → yayınlanmış veri (site-data.json) → varsayılan.
  *
  * Veri akışı:
  *   Varsayılan içerik → defaultSiteContent (bundled)
- *   Admin değişiklik yapar → localStorage'a kaydedilir
- *   İleride backend eklenirse → getSiteContent / saveSiteContent API'ye çevrilir
+ *   Admin değişiklik yapar → localStorage'a kaydedilir (taslak)
+ *   Admin "Siteyi Yayınla" der → public/site-data.json'a yazılır (bkz. publishedData.js)
  */
+
+import { getPublished } from './publishedData.js';
 
 const storageKey = 'yapyapmatbaa_site_content_v1';
 const eventName = 'yapyapmatbaa-site-content-changed';
@@ -75,16 +77,22 @@ export const defaultSiteContent = {
 // ---------------------------------------------------------------------------
 
 /** Birleştirilmiş site içeriğini döndür (varsayılan + admin değişiklikleri) */
+/** Varsayılan içerik + yayınlanmış içerik (site-data.json) */
+function getBaseContent() {
+  const published = getPublished('siteContent');
+  return published ? deepMerge(clone(defaultSiteContent), clone(published)) : clone(defaultSiteContent);
+}
+
 export function getSiteContent() {
-  if (typeof window === 'undefined') return clone(defaultSiteContent);
+  if (typeof window === 'undefined') return getBaseContent();
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     if (stored && typeof stored === 'object') {
-      return deepMerge(clone(defaultSiteContent), stored);
+      return deepMerge(getBaseContent(), stored);
     }
-    return clone(defaultSiteContent);
+    return getBaseContent();
   } catch {
-    return clone(defaultSiteContent);
+    return getBaseContent();
   }
 }
 

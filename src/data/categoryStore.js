@@ -4,6 +4,7 @@
  * Ayni localStorage + event deseni productStore ile ayni.
  */
 
+import { getPublished } from './publishedData.js';
 import { slugify } from './productStore.js';
 
 const storageKey = 'yapyapmatbaa_categories_v1';
@@ -32,12 +33,12 @@ function normalizeCategory(cat) {
 }
 
 export function getCategories() {
-  if (typeof window === 'undefined') return clone(defaultCategories).map(normalizeCategory);
+  if (typeof window === 'undefined') return clone(getPublished('categories') ?? defaultCategories).map(normalizeCategory);
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    return (Array.isArray(stored) && stored.length ? stored : clone(defaultCategories)).map(normalizeCategory);
+    return (Array.isArray(stored) && stored.length ? stored : clone(getPublished('categories') ?? defaultCategories)).map(normalizeCategory);
   } catch {
-    return clone(defaultCategories).map(normalizeCategory);
+    return clone(getPublished('categories') ?? defaultCategories).map(normalizeCategory);
   }
 }
 

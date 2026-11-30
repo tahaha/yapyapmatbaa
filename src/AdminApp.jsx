@@ -10,7 +10,6 @@ import {
   ChevronRight,
   ChevronUp,
   Clock,
-  Download,
   Eye,
   EyeOff,
   Folder,
@@ -25,7 +24,6 @@ import {
   Plus,
   Power,
   Printer,
-  RotateCcw,
   Save,
   Settings,
   KeyRound,
@@ -70,13 +68,13 @@ import {
 } from './data/categoryStore.js';
 import { getPriceHistory, subscribeToPriceHistory } from './data/priceHistoryStore.js';
 import {
-  downloadProductsJs,
   formatPrice,
+  getProducts,
   getStartingPrice,
-  hasLocalChanges,
   productRepository,
   slugify,
 } from './data/productStore.js';
+import { siteDataPath } from './data/publishedData.js';
 import {
   getSiteContent,
   saveSiteContentSection,
@@ -1734,20 +1732,45 @@ function InstagramAdminPage() {
 // ---------------------------------------------------------------------------
 // Kalicilik uyarisi
 // ---------------------------------------------------------------------------
-function PersistenceBanner() {
-  const [downloading, setDownloading] = useState(false);
-  const hasChanges = hasLocalChanges();
+/** Admin değişikliklerini tüm ziyaretçilere yayınlar (public/site-data.json). */
+function PublishBar({ onOpenSettings }) {
+  const [publishing, setPublishing] = useState(false);
+  const [status, setStatus] = useState(null);
+  const settings = getGitHubSettings();
+  const connected = isGitHubConfigured(settings);
 
-  if (!hasChanges) return null;
-
-  const handleDownload = () => {
-    setDownloading(true);
-    try { downloadProductsJs(); } finally { setTimeout(() => setDownloading(false), 1000); }
-  };
-
-  const handleReset = () => {
-    if (window.confirm('Tum degisiklikler sifirlansin mi? Bu islem geri alinamaz.')) {
-      productRepository.reset();
+  const handlePublish = async () => {
+    if (!window.confirm('Tüm değişiklikler sitede herkese görünecek. Yayınlansın mı?')) return;
+    setPublishing(true);
+    setStatus(null);
+    try {
+      const data = {
+        $aciklama: 'Admin panelindeki "Siteyi Yayınla" butonuyla oluşturulur. Elle düzenlemeyin.',
+        updatedAt: new Date().toISOString(),
+        siteContent: getSiteContent(),
+        products: getProducts(),
+        categories: getCategories(),
+        campaigns: getCampaigns(),
+        reviews: getReviews(),
+        instagramPosts: getInstagramPosts(),
+        instagramSettings: getInstagramSettings(),
+      };
+      await writeRepoFile(
+        siteDataPath,
+        `${JSON.stringify(data, null, 2)}
+`,
+        'Site verileri yayinlandi (admin paneli)',
+        settings,
+      );
+      setStatus({
+        type: 'success',
+        message: 'Yayınlandı. Değişiklikler 1-3 dakika içinde sitede görünür.',
+        link: { href: actionsUrl(settings), label: 'Yayın durumunu gör' },
+      });
+    } catch (error) {
+      setStatus({ type: 'error', message: error.message || 'Yayınlanamadı.' });
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -1757,23 +1780,27 @@ function PersistenceBanner() {
         <div className="flex items-start gap-3">
           <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-500" />
           <div>
-            <p className="text-sm font-extrabold text-amber-800">Kaydedilmemis degisiklikler var</p>
+            <p className="text-sm font-extrabold text-amber-800">Değişiklikler önce sadece bu tarayıcıda görünür</p>
             <p className="mt-0.5 text-xs leading-5 text-amber-700">
-              Bu degisiklikler yalnizca bu tarayicida gorunur. Tum cihazlara yayinlamak icin urun verilerini disa
-              aktarin, <code className="rounded bg-amber-100 px-1 font-mono">src/data/products.js</code> dosyasiyla
-              degistirin ve projeyi yeniden deploy edin.
+              {connected
+                ? 'Ziyaretçilerin de görmesi için işin bitince "Siteyi Yayınla" butonuna bas.'
+                : 'Yayınlamak için önce Ayarlar sayfasından GitHub bağlantısını kur.'}
             </p>
           </div>
         </div>
         <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={handleReset} className="flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs font-bold text-amber-700 hover:bg-amber-50">
-            <RotateCcw size={13} /> Sifirla
-          </button>
-          <button type="button" onClick={handleDownload} disabled={downloading} className="flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-extrabold text-white hover:bg-amber-600 disabled:opacity-70">
-            <Download size={13} /> {downloading ? 'Indiriliyor...' : 'Disa Aktar (products.js)'}
-          </button>
+          {connected ? (
+            <button type="button" onClick={handlePublish} disabled={publishing} className="flex items-center gap-1.5 rounded-xl bg-[#17c964] px-4 py-2.5 text-sm font-extrabold text-[#061c13] hover:bg-[#21d970] disabled:opacity-70">
+              <Save size={15} /> {publishing ? 'Yayınlanıyor...' : 'Siteyi Yayınla'}
+            </button>
+          ) : (
+            <button type="button" onClick={onOpenSettings} className="flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-amber-600">
+              <Settings size={15} /> Ayarlara git
+            </button>
+          )}
         </div>
       </div>
+      <StatusMessage status={status} />
     </div>
   );
 }
@@ -2157,7 +2184,7 @@ function AdminPanel({ onLogout }) {
         </header>
 
         <div className="p-5 sm:p-8 lg:p-10">
-          <PersistenceBanner />
+          <PublishBar onOpenSettings={() => navigate('settings')} />
 
           {view === 'dashboard' && <Dashboard products={products} onNavigate={navigate} />}
           {view === 'products' && <Products products={products} onAdd={() => navigate('add')} onEdit={editProduct} />}

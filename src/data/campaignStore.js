@@ -2,6 +2,8 @@
  * Kampanya deposu (Campaign Store)
  */
 
+import { getPublished } from './publishedData.js';
+
 const storageKey = 'yapyapmatbaa_campaigns_v1';
 const eventName = 'yapyapmatbaa-campaigns-changed';
 
@@ -56,12 +58,12 @@ function normalizeCampaign(camp) {
 }
 
 export function getCampaigns() {
-  if (typeof window === 'undefined') return clone(defaultCampaigns).map(normalizeCampaign);
+  if (typeof window === 'undefined') return clone(getPublished('campaigns') ?? defaultCampaigns).map(normalizeCampaign);
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    return (Array.isArray(stored) && stored.length ? stored : clone(defaultCampaigns)).map(normalizeCampaign);
+    return (Array.isArray(stored) && stored.length ? stored : clone(getPublished('campaigns') ?? defaultCampaigns)).map(normalizeCampaign);
   } catch {
-    return clone(defaultCampaigns).map(normalizeCampaign);
+    return clone(getPublished('campaigns') ?? defaultCampaigns).map(normalizeCampaign);
   }
 }
 

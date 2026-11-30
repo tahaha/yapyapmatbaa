@@ -5,6 +5,8 @@
  * İleride backend'e taşınabilir yapıda.
  */
 
+import { getPublished } from './publishedData.js';
+
 const storageKey = 'yapyapmatbaa_instagram_v1';
 const eventName = 'yapyapmatbaa-instagram-changed';
 
@@ -71,12 +73,12 @@ function normalizePost(post) {
 // ---------------------------------------------------------------------------
 
 export function getInstagramPosts() {
-  if (typeof window === 'undefined') return clone(defaultInstagramPosts).map(normalizePost);
+  if (typeof window === 'undefined') return clone(getPublished('instagramPosts') ?? defaultInstagramPosts).map(normalizePost);
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    return (Array.isArray(stored) && stored.length ? stored : clone(defaultInstagramPosts)).map(normalizePost);
+    return (Array.isArray(stored) && stored.length ? stored : clone(getPublished('instagramPosts') ?? defaultInstagramPosts)).map(normalizePost);
   } catch {
-    return clone(defaultInstagramPosts).map(normalizePost);
+    return clone(getPublished('instagramPosts') ?? defaultInstagramPosts).map(normalizePost);
   }
 }
 
@@ -87,14 +89,14 @@ export function getActiveInstagramPosts() {
 }
 
 export function getInstagramSettings() {
-  if (typeof window === 'undefined') return clone(defaultInstagramSettings);
+  if (typeof window === 'undefined') return { ...clone(defaultInstagramSettings), ...getPublished('instagramSettings') };
   try {
     const stored = JSON.parse(localStorage.getItem(settingsStorageKey));
     return stored && typeof stored === 'object'
-      ? { ...clone(defaultInstagramSettings), ...stored }
-      : clone(defaultInstagramSettings);
+      ? { ...{ ...clone(defaultInstagramSettings), ...getPublished('instagramSettings') }, ...stored }
+      : { ...clone(defaultInstagramSettings), ...getPublished('instagramSettings') };
   } catch {
-    return clone(defaultInstagramSettings);
+    return { ...clone(defaultInstagramSettings), ...getPublished('instagramSettings') };
   }
 }
 

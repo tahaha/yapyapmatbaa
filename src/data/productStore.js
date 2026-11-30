@@ -10,6 +10,7 @@
  *   Kalıcı yapma → Admin → Dışa Aktar → products.js'yi güncelle → deploy
  */
 
+import { getPublished } from './publishedData.js';
 import { defaultProducts } from './products.js';
 import { detectPriceChanges } from './priceHistoryStore.js';
 
@@ -100,12 +101,12 @@ function normalizeProduct(product) {
  *  aksi hâlde defaultProducts'ı (bundled) kullan.
  */
 export function getProducts() {
-  if (typeof window === 'undefined') return clone(defaultProducts).map(normalizeProduct);
+  if (typeof window === 'undefined') return clone(getPublished('products') ?? defaultProducts).map(normalizeProduct);
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    return (Array.isArray(stored) && stored.length ? stored : clone(defaultProducts)).map(normalizeProduct);
+    return (Array.isArray(stored) && stored.length ? stored : clone(getPublished('products') ?? defaultProducts)).map(normalizeProduct);
   } catch {
-    return clone(defaultProducts).map(normalizeProduct);
+    return clone(getPublished('products') ?? defaultProducts).map(normalizeProduct);
   }
 }
 

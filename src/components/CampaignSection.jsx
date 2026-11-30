@@ -19,7 +19,7 @@ export default function CampaignSection() {
         <div className="mb-10 sm:mb-14">
           <p className="mb-3 text-xs font-black uppercase tracking-[.18em] text-[#11984b]">Kampanyalar</p>
           <h2 className="text-3xl font-black tracking-[-0.045em] text-[#071b2b] sm:text-5xl">
-            Kacirmak istemeyeceginiz firsatlar.
+            Kaçırmak istemeyeceğiniz fırsatlar.
           </h2>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +71,7 @@ export default function CampaignSection() {
                   {remaining && (
                     <div className="mt-4 flex items-center gap-2 text-xs font-bold text-slate-500">
                       <Clock size={13} className="text-[#11984b]" />
-                      <span>Son {remaining} gun</span>
+                      <span>Son {remaining} gün</span>
                     </div>
                   )}
 
@@ -81,7 +81,7 @@ export default function CampaignSection() {
                       href={productHref(camp.productSlug)}
                       className="mt-6 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#071b2b] px-4 py-2.5 text-sm font-extrabold text-white transition group-hover:bg-[#17c964] group-hover:text-[#061c13]"
                     >
-                      Detaylari Gor <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                      Detayları Gör <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                     </a>
                   )}
                 </div>

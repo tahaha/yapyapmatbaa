@@ -6,6 +6,7 @@ import ProductCard from './components/ProductCard.jsx';
 import ReviewsSection from './components/ReviewsSection.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
+import { createWhatsAppUrl } from './config/contact.js';
 import { useSiteContent } from './hooks/useSiteContent.js';
 import { useProducts } from './hooks/useProducts.js';
 import { productsHref } from './routing/sitePaths.js';
@@ -17,7 +18,7 @@ export default function Home() {
   const products = useProducts().filter((product) => product.active);
   const content = useSiteContent();
 
-  const whatsappUrl = `https://wa.me/${content.contact.whatsappNumber}?text=${encodeURIComponent('Merhaba, YapyapMatbaa web sitenizden ulaşıyorum. Baskı hizmetleriniz hakkında bilgi almak istiyorum.')}`;
+  const whatsappUrl = createWhatsAppUrl();
 
   return (
     <main id="top" className="min-h-screen overflow-hidden bg-[#f6f8f7] text-[#102331]">

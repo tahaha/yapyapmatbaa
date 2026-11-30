@@ -13,7 +13,7 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   useEffect(() => {
-    document.title = 'Urunler | YapyapMatbaa';
+    document.title = 'Ürünler | YapyapMatbaa';
   }, []);
 
   const filteredProducts = selectedCategory === 'all'
@@ -30,14 +30,14 @@ export default function ProductsPage() {
           <nav className="flex items-center gap-1.5 text-xs font-bold text-slate-400" aria-label="Breadcrumb">
             <a href={homeHref} className="hover:text-white">Ana Sayfa</a>
             <ChevronRight size={14} />
-            <span className="text-[#54e98f]">Urunler</span>
+            <span className="text-[#54e98f]">Ürünler</span>
           </nav>
-          <p className="mt-8 text-xs font-black uppercase tracking-[.18em] text-[#54e98f]">Baski cozumleri</p>
+          <p className="mt-8 text-xs font-black uppercase tracking-[.18em] text-[#54e98f]">Baskı çözümleri</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-black tracking-[-0.05em] sm:text-6xl">
-            Markaniza uygun urunu secin.
+            Markanıza uygun ürünü seçin.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-            Ebat, adet ve uretim seceneklerini urun sayfasinda belirleyin; fiyatiniz aninda guncellensin.
+            Ebat, adet ve üretim seçeneklerini ürün sayfasında belirleyin; fiyatınız anında güncellensin.
           </p>
         </div>
       </section>
@@ -57,7 +57,7 @@ export default function ProductsPage() {
                     : 'border border-slate-200 bg-white text-slate-600 hover:border-[#17c964] hover:text-[#11984b]'
                 }`}
               >
-                Tumu
+                Tümü
               </button>
               {categories.map((cat) => (
                 <button
@@ -86,7 +86,7 @@ export default function ProductsPage() {
             <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
               <PackageSearch className="mx-auto text-slate-300" size={38} />
               <p className="mt-4 font-extrabold">
-                {selectedCategory === 'all' ? 'Aktif urun bulunmuyor.' : 'Bu kategoride urun bulunmuyor.'}
+                {selectedCategory === 'all' ? 'Aktif ürün bulunmuyor.' : 'Bu kategoride ürün bulunmuyor.'}
               </p>
               {selectedCategory !== 'all' && (
                 <button
@@ -94,7 +94,7 @@ export default function ProductsPage() {
                   onClick={() => setSelectedCategory('all')}
                   className="mt-3 text-sm font-extrabold text-[#11984b] hover:text-[#071b2b]"
                 >
-                  Tum urunleri goster
+                  Tüm ürünleri göster
                 </button>
               )}
             </div>

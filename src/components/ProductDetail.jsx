@@ -60,11 +60,11 @@ export default function ProductDetail({ product }) {
     `Adet: ${new Intl.NumberFormat('tr-TR').format(variant.quantity)}`,
     variant.paper && `Kağıt: ${variant.paper}`,
     variant.printing && `Baskı: ${variant.printing}`,
-    variant.finish && `Yuzey: ${variant.finish}`,
+    variant.finish && `Yüzey: ${variant.finish}`,
     variant.cut && `Kesim: ${variant.cut}`,
     `Fiyat: ${formatPrice(variant.price)}`,
     product.deliveryTime && `Tahmini Teslim: ${product.deliveryTime}`,
-    `Tasarim: ${designText}`,
+    `Tasarım: ${designText}`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -113,9 +113,9 @@ export default function ProductDetail({ product }) {
         </div>
 
         <div className="mt-7 rounded-3xl bg-[#071b2b] p-5 text-white sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Seciminize gore fiyat</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Seçiminize göre fiyat</p>
           <p className="mt-1 text-4xl font-black tracking-[-0.05em] text-[#54e98f]">{formatPrice(variant.price)}</p>
-          <p className="mt-2 text-xs leading-5 text-slate-400">Kargo ucreti teslimat iline gore ayrica hesaplanir.</p>
+          <p className="mt-2 text-xs leading-5 text-slate-400">Kargo ücreti teslimat iline göre ayrıca hesaplanır.</p>
         </div>
 
         {/* Tahmini teslim suresi */}

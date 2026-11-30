@@ -12,14 +12,14 @@ export default function FeaturedSection({ products }) {
           <div>
             <div className="mb-3 flex items-center gap-2">
               <Award size={18} className="text-[#11984b]" />
-              <p className="text-xs font-black uppercase tracking-[.18em] text-[#11984b]">One Cikan Urunler</p>
+              <p className="text-xs font-black uppercase tracking-[.18em] text-[#11984b]">Öne Çıkan Ürünler</p>
             </div>
             <h2 className="text-3xl font-black tracking-[-0.045em] text-[#071b2b] sm:text-5xl">
-              En cok tercih edilenler.
+              En çok tercih edilenler.
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-500 sm:text-right">
-            Musterilerimizin en cok talep ettigi urunleri kesfet.
+            Müşterilerimizin en çok talep ettiği ürünleri keşfedin.
           </p>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

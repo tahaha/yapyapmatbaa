@@ -13,12 +13,12 @@ const eventName = 'yapyapmatbaa-categories-changed';
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
 export const defaultCategories = [
-  { id: 'cat-kartvizit', name: 'Kartvizit', slug: 'kartvizit', description: 'Kartvizit cesitleri', active: true, sortOrder: 1 },
-  { id: 'cat-brosur', name: 'Brosur & El Ilani', slug: 'brosur-el-ilani', description: 'Brosur ve el ilani cesitleri', active: true, sortOrder: 2 },
-  { id: 'cat-afis', name: 'Afis', slug: 'afis', description: 'Afis baski cesitleri', active: true, sortOrder: 3 },
-  { id: 'cat-sticker', name: 'Sticker & Etiket', slug: 'sticker-etiket', description: 'Cikartma ve etiket cesitleri', active: true, sortOrder: 4 },
-  { id: 'cat-magnet', name: 'Magnet', slug: 'magnet', description: 'Promosyon magnet cesitleri', active: true, sortOrder: 5 },
-  { id: 'cat-kurumsal', name: 'Kurumsal Baskilar', slug: 'kurumsal-baskilar', description: 'Kurumsal baski cesitleri', active: true, sortOrder: 6 },
+  { id: 'cat-kartvizit', name: 'Kartvizit', slug: 'kartvizit', description: 'Kartvizit çeşitleri', active: true, sortOrder: 1 },
+  { id: 'cat-brosur', name: 'Broşür & El İlanı', slug: 'brosur-el-ilani', description: 'Broşür ve el ilanı çeşitleri', active: true, sortOrder: 2 },
+  { id: 'cat-afis', name: 'Afiş', slug: 'afis', description: 'Afiş baskı çeşitleri', active: true, sortOrder: 3 },
+  { id: 'cat-sticker', name: 'Sticker & Etiket', slug: 'sticker-etiket', description: 'Çıkartma ve etiket çeşitleri', active: true, sortOrder: 4 },
+  { id: 'cat-magnet', name: 'Magnet', slug: 'magnet', description: 'Promosyon magnet çeşitleri', active: true, sortOrder: 5 },
+  { id: 'cat-kurumsal', name: 'Kurumsal Baskılar', slug: 'kurumsal-baskilar', description: 'Kurumsal baskı çeşitleri', active: true, sortOrder: 6 },
 ];
 
 function normalizeCategory(cat) {

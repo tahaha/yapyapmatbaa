@@ -77,6 +77,8 @@ function normalizeProduct(product) {
     description: product.description || '',
     // Görsel yolu: boş string = görsel henüz eklenmedi (placeholder gösterilir)
     image: product.image || '',
+    // Ek görseller (ürün sayfasındaki galeri)
+    gallery: Array.isArray(product.gallery) ? product.gallery.filter(Boolean) : [],
     active: product.active !== false,
     featured: product.featured === true,
     bestSeller: product.bestSeller === true,

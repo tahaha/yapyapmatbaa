@@ -9,14 +9,16 @@ import { assetHref } from '../routing/sitePaths.js';
  * - image alanı dolu ama görsel yüklenemezse → placeholder gösterir
  * - http(s):// ile başlıyorsa doğrudan URL kullanır
  * - aksi hâlde assetHref() ile site base path'e göre çözümler
+ * - image prop'u verilirse (galeri) onu gösterir
  */
-export default function ProductImage({ product, variant, compact = false }) {
-  const rawImage = variant?.image || product?.image || '';
-  const src = rawImage
-    ? rawImage.startsWith('http://') || rawImage.startsWith('https://')
-      ? rawImage
-      : assetHref(rawImage)
-    : null;
+/** Görsel yolunu tam adrese çevirir (boşsa null). */
+export function resolveImageSrc(path) {
+  if (!path) return null;
+  return path.startsWith('http://') || path.startsWith('https://') ? path : assetHref(path);
+}
+
+export default function ProductImage({ product, variant, image, compact = false }) {
+  const src = resolveImageSrc(image || variant?.image || product?.image || '');
 
   const [failed, setFailed] = useState(false);
   const showPlaceholder = !src || failed;

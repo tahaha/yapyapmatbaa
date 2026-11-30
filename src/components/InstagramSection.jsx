@@ -1,5 +1,6 @@
 import { ArrowRight, ExternalLink, Camera } from 'lucide-react';
 import { useInstagram } from '../hooks/useInstagram.js';
+import { resolveImageSrc } from './ProductImage.jsx';
 
 export default function InstagramSection() {
   const { posts, settings } = useInstagram();
@@ -32,7 +33,7 @@ export default function InstagramSection() {
               >
                 {post.image ? (
                   <img
-                    src={post.image}
+                    src={resolveImageSrc(post.image)}
                     alt={post.caption || 'Baskı örneği'}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     loading="lazy"

@@ -2,7 +2,7 @@ import { Check, Clock, FileCheck2, MessageCircle, Palette, Truck } from 'lucide-
 import { useMemo, useState } from 'react';
 import { createWhatsAppUrl } from '../config/contact.js';
 import { formatPrice } from '../data/productStore.js';
-import ProductImage from './ProductImage.jsx';
+import ProductImage, { resolveImageSrc } from './ProductImage.jsx';
 import VariantSelector from './VariantSelector.jsx';
 
 const selectorFields = [
@@ -26,6 +26,11 @@ export default function ProductDetail({ product }) {
 
   const [variant, setVariant] = useState(displayVariants[0]);
   const [designChoice, setDesignChoice] = useState('design-support');
+  const [activeImage, setActiveImage] = useState(0);
+
+  // Ana görsel (varyanta özel varsa o) + galeri görselleri
+  const images = [variant.image || product.image, ...(product.gallery || [])].filter(Boolean);
+  const currentImage = images[activeImage] || images[0];
 
   // Kartvizit: model seçici; diğerleri: ebat, adet, yüzey, kesim
   const selectors = useMemo(
@@ -47,7 +52,9 @@ export default function ProductDetail({ product }) {
     const exact = displayVariants.find(
       (c) => c[field] === value && otherFields.every((other) => c[other] === variant[other]),
     );
-    setVariant(exact || displayVariants.find((c) => c[field] === value) || variant);
+    const next = exact || displayVariants.find((c) => c[field] === value) || variant;
+    if (next.image) setActiveImage(0);
+    setVariant(next);
   };
 
   const designText = designChoice === 'file-ready' ? 'Dosyam hazır' : 'Tasarım desteği istiyorum';
@@ -81,7 +88,25 @@ export default function ProductDetail({ product }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.02fr_.98fr] lg:gap-12">
       <div>
-        <ProductImage product={product} variant={variant} />
+        <ProductImage key={currentImage} product={product} variant={variant} image={currentImage} />
+        {images.length > 1 && (
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="Ürün fotoğrafları">
+            {images.map((img, i) => (
+              <button
+                key={img}
+                type="button"
+                onClick={() => setActiveImage(i)}
+                aria-label={`${i + 1}. fotoğrafı göster`}
+                aria-current={img === currentImage}
+                className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-[#e8efeb] transition sm:h-20 sm:w-20 ${
+                  img === currentImage ? 'border-[#17c964]' : 'border-transparent opacity-70 hover:opacity-100'
+                }`}
+              >
+                <img src={resolveImageSrc(img)} alt="" loading="lazy" className="h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
         <div className="mt-5 hidden grid-cols-3 gap-3 sm:grid">
           {product.features?.map((feature) => (
             <div

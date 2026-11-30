@@ -1,5 +1,6 @@
 import { Star, User } from 'lucide-react';
 import { useReviews } from '../hooks/useReviews.js';
+import { resolveImageSrc } from './ProductImage.jsx';
 
 function StarRating({ rating }) {
   return (
@@ -52,7 +53,7 @@ export default function ReviewsSection() {
               <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
                 {review.avatar ? (
                   <img
-                    src={review.avatar}
+                    src={resolveImageSrc(review.avatar)}
                     alt={review.name}
                     className="h-11 w-11 rounded-full object-cover"
                     loading="lazy"

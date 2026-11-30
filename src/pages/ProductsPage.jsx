@@ -9,8 +9,10 @@ import { homeHref } from '../routing/sitePaths.js';
 
 export default function ProductsPage() {
   const products = useProducts().filter((product) => product.active);
-  const categories = getActiveCategories();
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const inCategory = (product, cat) => product.categoryId === cat.id || product.category === cat.name;
+  // Sadece içinde ürün olan kategorileri göster
+  const categories = getActiveCategories().filter((cat) => products.some((p) => inCategory(p, cat)));
 
   useEffect(() => {
     document.title = 'Ürünler | YapyapMatbaa';
@@ -18,7 +20,7 @@ export default function ProductsPage() {
 
   const filteredProducts = selectedCategory === 'all'
     ? products
-    : products.filter((p) => p.categoryId === selectedCategory || p.category === categories.find((c) => c.id === selectedCategory)?.name);
+    : products.filter((p) => inCategory(p, categories.find((c) => c.id === selectedCategory) || { id: selectedCategory }));
 
   return (
     <main className="min-h-screen bg-[#f6f8f7] text-[#102331]">

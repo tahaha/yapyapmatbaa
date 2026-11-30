@@ -10,8 +10,15 @@ export const defaultProducts = [
     "slug": "kartvizit",
     "name": "Kartvizit",
     "category": "Kartvizit",
+    "categoryId": "cat-kartvizit",
     "description": "Markanızı profesyonelce temsil eden, farklı kesim ve yüzey seçeneklerine sahip kartvizitler.",
     "image": "images/products/kartvizit.webp",
+    "gallery": [
+      "images/products/kartvizit-2.webp",
+      "images/products/kartvizit-3.webp",
+      "images/products/kartvizit-4.webp",
+      "images/products/kartvizit-5.webp"
+    ],
     "active": true,
     "createdAt": "2026-01-01T10:00:00.000Z",
     "features": [
@@ -68,9 +75,16 @@ export const defaultProducts = [
     "id": "brosur",
     "slug": "brosur",
     "name": "Broşür",
-    "category": "Broşür",
+    "category": "Broşür & El İlanı",
+    "categoryId": "cat-brosur",
     "description": "Kampanya ve hizmetlerinizi etkili biçimde anlatan, çift yönlü renkli broşür baskıları.",
     "image": "images/products/brosur.webp",
+    "gallery": [
+      "images/products/brosur-2.webp",
+      "images/products/brosur-3.webp",
+      "images/products/brosur-4.webp",
+      "images/products/brosur-5.webp"
+    ],
     "active": true,
     "createdAt": "2026-01-02T10:00:00.000Z",
     "features": [
@@ -297,8 +311,15 @@ export const defaultProducts = [
     "slug": "magnet",
     "name": "Magnet",
     "category": "Magnet",
+    "categoryId": "cat-magnet",
     "description": "İşletmenizi sürekli görünür tutan, dayanıklı ve canlı renkli promosyon magnetleri.",
     "image": "images/products/magnet.webp",
+    "gallery": [
+      "images/products/magnet-2.webp",
+      "images/products/magnet-3.webp",
+      "images/products/magnet-4.webp",
+      "images/products/magnet-5.webp"
+    ],
     "active": true,
     "createdAt": "2026-01-03T10:00:00.000Z",
     "features": [
@@ -329,9 +350,15 @@ export const defaultProducts = [
     "id": "cikartma-etiket",
     "slug": "cikartma-etiket",
     "name": "Çıkartma Etiket",
-    "category": "Çıkartma Etiket",
+    "category": "Sticker & Etiket",
+    "categoryId": "cat-sticker",
     "description": "Paket, ürün ve promosyonlar için net baskılı, kolay uygulanabilen çıkartma etiketler.",
     "image": "images/products/cikartma-etiket.webp",
+    "gallery": [
+      "images/products/cikartma-etiket-2.webp",
+      "images/products/cikartma-etiket-3.webp",
+      "images/products/cikartma-etiket-4.webp"
+    ],
     "active": true,
     "createdAt": "2026-01-04T10:00:00.000Z",
     "features": [
@@ -362,9 +389,14 @@ export const defaultProducts = [
     "id": "el-ilani",
     "slug": "el-ilani",
     "name": "El İlanı",
-    "category": "El İlanı",
+    "category": "Broşür & El İlanı",
+    "categoryId": "cat-brosur",
     "description": "Duyuru ve kampanyalarınızı geniş kitlelere ulaştıran ekonomik el ilanı seçenekleri.",
     "image": "images/products/el-ilani.webp",
+    "gallery": [
+      "images/products/el-ilani-2.webp",
+      "images/products/el-ilani-3.webp"
+    ],
     "active": true,
     "createdAt": "2026-01-05T10:00:00.000Z",
     "features": [
@@ -409,8 +441,13 @@ export const defaultProducts = [
     "slug": "afis",
     "name": "Afiş",
     "category": "Afiş",
+    "categoryId": "cat-afis",
     "description": "Duyuru ve etkinliklerinizi uzaktan dahi görünür kılan yüksek etkili afiş baskıları.",
     "image": "images/products/afis.webp",
+    "gallery": [
+      "images/products/afis-2.webp",
+      "images/products/afis-3.webp"
+    ],
     "active": true,
     "createdAt": "2026-01-06T10:00:00.000Z",
     "features": [

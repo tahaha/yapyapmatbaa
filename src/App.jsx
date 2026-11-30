@@ -1,5 +1,6 @@
 import { ArrowRight, BadgeCheck, Check, MessageCircle, Palette, Send, Sparkles, Truck } from 'lucide-react';
 import CampaignSection from './components/CampaignSection.jsx';
+import FaqSection from './components/FaqSection.jsx';
 import FeaturedSection from './components/FeaturedSection.jsx';
 import InstagramSection from './components/InstagramSection.jsx';
 import ProductCard from './components/ProductCard.jsx';
@@ -157,6 +158,9 @@ export default function Home() {
 
       {/* Instagram Galeri */}
       <InstagramSection />
+
+      {/* Sık Sorulan Sorular */}
+      <FaqSection />
 
       {/* WhatsApp CTA */}
       <section className="bg-[#071b2b] pt-20 text-white sm:pt-24">

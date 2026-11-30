@@ -66,6 +66,43 @@ export const defaultSiteContent = {
     productionLocation: 'İstanbul / Zeytinburnu',
     shippingInfo:
       'Diğer illere gönderimlerde her ürün için ortalama 100 TL kargo ücreti bulunmaktadır.',
+    // Boş bırakılan alanlar sitede gösterilmez
+    email: '',
+    workingHours: '',
+  },
+  faq: {
+    badge: 'Sık sorulan sorular',
+    title: 'Aklınıza takılanlar',
+    items: [
+      {
+        question: 'Siparişim kaç günde hazır olur?',
+        answer: 'Tasarımı onayladıktan sonra çoğu ürün 2-3 iş gününde baskıdan çıkar. Her ürünün tahmini teslim süresi ürün sayfasında yazar.',
+      },
+      {
+        question: 'Tasarım desteği gerçekten ücretsiz mi?',
+        answer: 'Evet. Tasarımınız hazır değilse bilgilerinizi WhatsApp’tan gönderin; taslağı biz hazırlayıp onayınıza sunarız. Onay vermeden baskıya geçmeyiz.',
+      },
+      {
+        question: 'Kendi dosyamı nasıl göndermeliyim?',
+        answer: 'PDF, AI veya yüksek çözünürlüklü (300 dpi) JPG/PNG dosyanızı WhatsApp’tan gönderebilirsiniz. Kenarlarda 2-3 mm taşma payı bırakmanız baskının temiz çıkmasını sağlar.',
+      },
+      {
+        question: 'Kargo ücreti ne kadar?',
+        answer: 'Diğer illere gönderimlerde her ürün için ortalama 100 TL kargo ücreti bulunur. Kesin tutarı sipariş sırasında söyleriz.',
+      },
+      {
+        question: 'Ödemeyi nasıl yapıyorum?',
+        answer: 'Tasarım onayından sonra ödeme bilgilerini WhatsApp’tan iletiriz. Ödeme tamamlanınca siparişiniz baskıya alınır.',
+      },
+      {
+        question: 'Baskı rengi ekrandakiyle aynı mı olur?',
+        answer: 'Ekranlar ışık, baskı ise mürekkep kullandığı için renklerde küçük farklar olabilir. Kurumsal renginiz varsa kodunu (CMYK veya Pantone) bize iletin, ona göre basalım.',
+      },
+    ],
+  },
+  analytics: {
+    // Google Analytics ölçüm kimliği (ör. G-XXXXXXXXXX). Boşsa sayaç çalışmaz.
+    gaId: '',
   },
   footer: {
     copyright: '© 2026 Yapyapmatbaa. Tüm hakları saklıdır.',

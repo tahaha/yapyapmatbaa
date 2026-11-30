@@ -32,6 +32,8 @@ export default defineConfig({
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         // Admin paneli
         admin: fileURLToPath(new URL('./admin/index.html', import.meta.url)),
+        // Gizlilik ve KVKK sayfası
+        kvkk: fileURLToPath(new URL('./kvkk/index.html', import.meta.url)),
         // Ürünler listesi
         products: fileURLToPath(new URL('./urunler/index.html', import.meta.url)),
         // Mevcut ürün detay sayfaları (geriye dönük uyumluluk)

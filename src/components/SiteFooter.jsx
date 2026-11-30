@@ -1,9 +1,62 @@
-import { MapPin, Phone, Truck } from 'lucide-react';
+import { Camera, Clock, Mail, MapPin, Phone, Truck } from 'lucide-react';
 import { Logo } from './SiteHeader.jsx';
+import { useInstagram } from '../hooks/useInstagram.js';
 import { useSiteContent } from '../hooks/useSiteContent.js';
+import { kvkkHref } from '../routing/sitePaths.js';
+
+function FooterItem({ icon: Icon, label, children }) {
+  return (
+    <div className="flex gap-3">
+      <Icon className="mt-0.5 shrink-0 text-[#54e98f]" size={20} />
+      <div className="min-w-0">
+        <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{label}</p>
+        <div className="mt-1.5">{children}</div>
+      </div>
+    </div>
+  );
+}
 
 export default function SiteFooter() {
-  const content = useSiteContent();
+  const { contact, footer } = useSiteContent();
+  const { settings: instagram } = useInstagram();
 
-  return <footer id="iletisim" className="bg-[#071b2b] text-white"><div className="mx-auto max-w-6xl px-5 py-12 sm:px-8"><div className="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-3"><div className="flex gap-3"><MapPin className="mt-0.5 shrink-0 text-[#54e98f]" size={20} /><div><p className="text-xs font-bold uppercase tracking-wider text-slate-500">Üretim yeri</p><p className="mt-1.5 font-bold">{content.contact.productionLocation}</p></div></div><div className="flex gap-3"><Phone className="mt-0.5 shrink-0 text-[#54e98f]" size={20} /><div><p className="text-xs font-bold uppercase tracking-wider text-slate-500">İletişim</p><a href={content.contact.phoneHref} className="mt-1.5 block font-bold transition hover:text-[#54e98f]">{content.contact.phone}</a></div></div><div className="flex gap-3"><Truck className="mt-0.5 shrink-0 text-[#54e98f]" size={20} /><div><p className="text-xs font-bold uppercase tracking-wider text-slate-500">Kargo bilgisi</p><p className="mt-1.5 text-sm leading-6 text-slate-300">{content.contact.shippingInfo}</p></div></div></div><div className="flex flex-col items-center justify-between gap-5 pt-8 text-center sm:flex-row sm:text-left"><Logo /><p className="text-xs text-slate-500">{content.footer.copyright}</p></div></div></footer>;
+  return (
+    <footer id="iletisim" className="bg-[#071b2b] text-white">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+        <div className="grid gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+          <FooterItem icon={MapPin} label="Üretim yeri">
+            <p className="font-bold">{contact.productionLocation}</p>
+          </FooterItem>
+          <FooterItem icon={Phone} label="İletişim">
+            <a href={contact.phoneHref} className="block font-bold transition hover:text-[#54e98f]">{contact.phone}</a>
+            {contact.email && (
+              <a href={`mailto:${contact.email}`} className="mt-1 flex items-center gap-1.5 break-all text-sm text-slate-300 transition hover:text-[#54e98f]">
+                <Mail size={14} className="shrink-0" /> {contact.email}
+              </a>
+            )}
+          </FooterItem>
+          {contact.workingHours && (
+            <FooterItem icon={Clock} label="Çalışma saatleri">
+              <p className="whitespace-pre-line text-sm leading-6 text-slate-300">{contact.workingHours}</p>
+            </FooterItem>
+          )}
+          <FooterItem icon={Truck} label="Kargo bilgisi">
+            <p className="text-sm leading-6 text-slate-300">{contact.shippingInfo}</p>
+          </FooterItem>
+        </div>
+        <div className="flex flex-col items-center justify-between gap-5 pt-8 text-center sm:flex-row sm:text-left">
+          <Logo />
+          <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-400" aria-label="Alt menü">
+            {instagram.profileUrl && (
+              <a href={instagram.profileUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 transition hover:text-white">
+                <Camera size={16} /> Instagram
+              </a>
+            )}
+            <a href={kvkkHref} className="transition hover:text-white">Gizlilik ve KVKK</a>
+          </nav>
+          <p className="text-xs text-slate-500">{footer.copyright}</p>
+        </div>
+      </div>
+    </footer>
+  );
 }

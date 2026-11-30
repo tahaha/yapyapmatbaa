@@ -93,7 +93,7 @@ import {
   subscribeToInstagram,
 } from './data/instagramStore.js';
 import { useProducts } from './hooks/useProducts.js';
-import { productHref } from './routing/sitePaths.js';
+import { assetHref, productHref } from './routing/sitePaths.js';
 
 // ---------------------------------------------------------------------------
 // Stil sabitleri
@@ -370,6 +370,7 @@ function ProductForm({ product, onCancel, onSave }) {
     categoryId: product?.categoryId || '',
     description: product?.description || '',
     image: product?.image || '',
+    gallery: (product?.gallery || []).join('\n'),
     active: product?.active !== false,
     featured: product?.featured === true,
     bestSeller: product?.bestSeller === true,
@@ -389,6 +390,7 @@ function ProductForm({ product, onCancel, onSave }) {
       categoryId: product?.categoryId || '',
       description: product?.description || '',
       image: product?.image || '',
+      gallery: (product?.gallery || []).join('\n'),
       active: product?.active !== false,
       featured: product?.featured === true,
       bestSeller: product?.bestSeller === true,
@@ -421,6 +423,7 @@ function ProductForm({ product, onCancel, onSave }) {
     }
     onSave({
       ...form,
+      gallery: form.gallery.split('\n').map((line) => line.trim()).filter(Boolean),
       slug: product?.slug || slugify(form.name),
       variants: variants.map((v) => ({
         ...v,
@@ -465,6 +468,19 @@ function ProductForm({ product, onCancel, onSave }) {
           />
           <span className="mt-1 block text-xs text-slate-400">
             Gorsel dosyasini <code className="rounded bg-slate-100 px-1 font-mono">public/images/products/</code> klasorune ekleyin.
+          </span>
+        </label>
+        <label className={`${labelClass} md:col-span-2`}>
+          Ek fotoğraflar (galeri)
+          <textarea
+            rows={4}
+            value={form.gallery}
+            onChange={(e) => updateField('gallery', e.target.value)}
+            className={`${fieldClass} font-mono text-xs`}
+            placeholder={'images/products/kartvizit-2.webp\nimages/products/kartvizit-3.webp'}
+          />
+          <span className="mt-1 block text-xs text-slate-400">
+            Her satıra bir görsel yolu yazın. Ürün sayfasında ana görselin altında küçük resimler olarak görünür.
           </span>
         </label>
         <label className={labelClass}>
@@ -1144,6 +1160,14 @@ function SiteContentPage() {
     }));
   };
 
+  // Sık sorulan sorular
+  const setFaqItems = (fn) =>
+    setContent((prev) => ({ ...prev, faq: { ...prev.faq, items: fn(prev.faq.items) } }));
+  const updateFaq = (index, field, value) =>
+    setFaqItems((items) => items.map((item, i) => (i === index ? { ...item, [field]: value } : item)));
+  const addFaq = () => setFaqItems((items) => [...items, { question: '', answer: '' }]);
+  const removeFaq = (index) => setFaqItems((items) => items.filter((_, i) => i !== index));
+
   const savedBadge = (section) =>
     saved === section ? (
       <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[#edf9f2] px-2.5 py-1 text-xs font-bold text-[#11984b]">
@@ -1407,6 +1431,26 @@ function SiteContentPage() {
               placeholder="Istanbul / Zeytinburnu"
             />
           </label>
+          <label className={labelClass}>
+            E-posta adresi
+            <input
+              type="email"
+              value={content.contact.email}
+              onChange={(e) => update('contact', 'email', e.target.value)}
+              className={fieldClass}
+              placeholder="bilgi@ornek.com"
+            />
+          </label>
+          <label className={labelClass}>
+            Çalışma saatleri
+            <textarea
+              rows={2}
+              value={content.contact.workingHours}
+              onChange={(e) => update('contact', 'workingHours', e.target.value)}
+              className={fieldClass}
+              placeholder={'Hafta içi 09:00 - 19:00\nCumartesi 10:00 - 16:00'}
+            />
+          </label>
           <label className={`${labelClass} md:col-span-2`}>
             Kargo bilgisi
             <textarea
@@ -1417,6 +1461,83 @@ function SiteContentPage() {
             />
           </label>
         </div>
+      </SiteContentSection>
+
+      {/* Sik Sorulan Sorular */}
+      <SiteContentSection
+        title={<>Sık Sorulan Sorular {savedBadge('faq')}</>}
+        description="Ana sayfadaki soru-cevap bölümü. Soru veya cevabı boş olanlar sitede görünmez."
+        onSave={() => handleSave('faq')}
+        saving={saving === 'faq'}
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <label className={labelClass}>
+            Bölüm etiketi
+            <input value={content.faq.badge} onChange={(e) => update('faq', 'badge', e.target.value)} className={fieldClass} />
+          </label>
+          <label className={labelClass}>
+            Bölüm başlığı
+            <input value={content.faq.title} onChange={(e) => update('faq', 'title', e.target.value)} className={fieldClass} />
+          </label>
+        </div>
+        <div className="mt-5">
+          <div className="mb-3 flex items-center justify-between gap-4">
+            <h4 className="text-sm font-black text-[#071b2b]">
+              Sorular <span className="ml-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-sm font-bold text-slate-500">{content.faq.items.length}</span>
+            </h4>
+            <button type="button" onClick={addFaq} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#071b2b] px-3.5 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#0f2a3e]">
+              <Plus size={16} /> Soru Ekle
+            </button>
+          </div>
+          <div className="space-y-3">
+            {content.faq.items.map((item, i) => (
+              <div key={i} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-xs font-black text-slate-400">Soru #{i + 1}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeFaq(i)}
+                    aria-label="Soruyu sil"
+                    className="grid h-7 w-7 place-items-center rounded-lg border border-red-100 text-red-400 hover:bg-red-50 hover:text-red-600"
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+                <div className="grid gap-3">
+                  <label className={labelClass}>
+                    Soru
+                    <input value={item.question} onChange={(e) => updateFaq(i, 'question', e.target.value)} className={fieldClass} />
+                  </label>
+                  <label className={labelClass}>
+                    Cevap
+                    <textarea rows={3} value={item.answer} onChange={(e) => updateFaq(i, 'answer', e.target.value)} className={fieldClass} />
+                  </label>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </SiteContentSection>
+
+      {/* Ziyaretci Sayaci */}
+      <SiteContentSection
+        title={<>Ziyaretçi Sayacı {savedBadge('analytics')}</>}
+        description="Google Analytics ölçüm kimliğini girin. Boş bırakılırsa sayaç ve çerez izni kutusu kapalı kalır."
+        onSave={() => handleSave('analytics')}
+        saving={saving === 'analytics'}
+      >
+        <label className={labelClass}>
+          Ölçüm kimliği
+          <input
+            value={content.analytics.gaId}
+            onChange={(e) => update('analytics', 'gaId', e.target.value.trim())}
+            className={`${fieldClass} font-mono`}
+            placeholder="G-XXXXXXXXXX"
+          />
+          <span className="mt-1 block text-xs text-slate-400">
+            analytics.google.com → Yönetici → Veri akışları → Web akışı içinde “Ölçüm kimliği” olarak yazar.
+          </span>
+        </label>
       </SiteContentSection>
 
       {/* Footer */}
@@ -1701,7 +1822,7 @@ function InstagramAdminPage() {
               <div key={post.id} className={`group relative overflow-hidden rounded-2xl border ${post.active ? 'border-slate-200' : 'border-dashed border-slate-200 opacity-60'}`}>
                 <div className="aspect-square bg-slate-100">
                   {post.image ? (
-                    <img src={post.image} alt={post.caption || 'Galeri gorseli'} className="h-full w-full object-cover" loading="lazy" />
+                    <img src={post.image.startsWith('http') ? post.image : assetHref(post.image)} alt={post.caption || 'Galeri gorseli'} className="h-full w-full object-cover" loading="lazy" />
                   ) : (
                     <div className="grid h-full w-full place-items-center text-slate-300">
                       <Image size={32} />

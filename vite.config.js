@@ -2,6 +2,10 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
+import seoPlugin from './build/seoPlugin.js';
+
+// Sitenin yayındaki adresi. Kendi alan adınızı bağlarsanız burayı güncelleyin.
+const siteUrl = 'https://tahaha.github.io/yapyapmatbaa/';
 
 /**
  * Geliştirme sunucusu için SPA fallback middleware.
@@ -24,7 +28,7 @@ const spaFallbackPlugin = {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), spaFallbackPlugin],
+  plugins: [react(), tailwindcss(), spaFallbackPlugin, seoPlugin({ siteUrl })],
   build: {
     rollupOptions: {
       input: {
@@ -36,14 +40,7 @@ export default defineConfig({
         kvkk: fileURLToPath(new URL('./kvkk/index.html', import.meta.url)),
         // Ürünler listesi
         products: fileURLToPath(new URL('./urunler/index.html', import.meta.url)),
-        // Mevcut ürün detay sayfaları (geriye dönük uyumluluk)
-        // Admin'den eklenen YENİ ürünler: 404.html fallback ile çalışır
-        kartvizit: fileURLToPath(new URL('./urunler/kartvizit/index.html', import.meta.url)),
-        brosur: fileURLToPath(new URL('./urunler/brosur/index.html', import.meta.url)),
-        magnet: fileURLToPath(new URL('./urunler/magnet/index.html', import.meta.url)),
-        sticker: fileURLToPath(new URL('./urunler/cikartma-etiket/index.html', import.meta.url)),
-        flyer: fileURLToPath(new URL('./urunler/el-ilani/index.html', import.meta.url)),
-        poster: fileURLToPath(new URL('./urunler/afis/index.html', import.meta.url)),
+        // Ürün detay sayfaları build/seoPlugin.js tarafından üretilir
       },
     },
   },

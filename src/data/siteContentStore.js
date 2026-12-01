@@ -64,6 +64,12 @@ export const defaultSiteContent = {
     phoneHref: 'tel:+905431109543',
     whatsappNumber: '905431109543',
     productionLocation: 'İstanbul / Zeytinburnu',
+    // Açık adres (haritada bu konum gösterilir). Boşsa üretim yeri kullanılır.
+    address: '',
+    // Google Haritalar / Google İşletme profili bağlantısı (isteğe bağlı)
+    mapsUrl: '',
+    // Altbilgide harita gösterilsin mi?
+    showMap: true,
     shippingInfo:
       'Diğer illere gönderimlerde her ürün için ortalama 100 TL kargo ücreti bulunmaktadır.',
     // Boş bırakılan alanlar sitede gösterilmez

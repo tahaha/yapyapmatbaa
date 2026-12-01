@@ -1431,6 +1431,32 @@ function SiteContentPage() {
               placeholder="Istanbul / Zeytinburnu"
             />
           </label>
+          <label className={`${labelClass} md:col-span-2`}>
+            Açık adres (haritada gösterilir)
+            <input
+              value={content.contact.address || ''}
+              onChange={(e) => update('contact', 'address', e.target.value)}
+              className={fieldClass}
+              placeholder="Örnek Mah. Örnek Sok. No: 1, Zeytinburnu / İstanbul"
+            />
+          </label>
+          <label className={`${labelClass} md:col-span-2`}>
+            Google Haritalar / Google İşletme bağlantısı
+            <input
+              value={content.contact.mapsUrl || ''}
+              onChange={(e) => update('contact', 'mapsUrl', e.target.value)}
+              className={fieldClass}
+              placeholder="https://maps.app.goo.gl/..."
+            />
+          </label>
+          <label className="flex items-center gap-2 text-sm font-bold text-slate-700 md:col-span-2">
+            <input
+              type="checkbox"
+              checked={content.contact.showMap !== false}
+              onChange={(e) => update('contact', 'showMap', e.target.checked)}
+            />
+            Altbilgide haritayı göster
+          </label>
           <label className={labelClass}>
             E-posta adresi
             <input

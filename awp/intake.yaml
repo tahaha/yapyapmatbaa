@@ -1,0 +1,45 @@
+# awp/intake.yaml
+# Planın girdisi. Zorunlu alanlar * ile işaretli.
+
+project:
+  name: "yapyapmatbaa"
+  one_liner: "Bir matbaanın ürünlerini ve fiyatlarını gösteren, siparişi WhatsApp'a yönlendiren statik katalog sitesi ve içerik yönetimi için admin paneli."
+
+start: brownfield
+
+project_type: "web-app"
+secondary_type: null
+
+team:
+  - id: A
+    focus: [frontend, admin, deploy]
+
+stack:
+  client: "React 19, Vite 8, Tailwind 4 (pnpm)"
+  api: "Yok. Admin yazmaları GitHub REST API ile repoya commit edilir."
+  db: "Yok. public/site-data.json ve public/admin-config.json"
+  ai: ""
+  infra: "GitHub Pages + GitHub Actions (.github/workflows/static.yml)"
+
+core_loop: "Ziyaretçi ürünü bulur, detayını ve fiyatını görür, WhatsApp'tan ürün bilgisiyle sipariş mesajı gönderir."
+
+sources:
+  - awp/inventory.md
+  - GITHUB-PAGES-DUZELTME.md
+  - src/data/publishedData.js
+  - build/seoPlugin.js
+
+inventory: awp/inventory.md
+
+open_decisions:
+  - { id: D-01, question: "Test aracı ne olsun?", default: "Vitest (Vite ile doğal uyumlu)" }
+  - { id: D-02, question: "Admin'in GitHub token'ı nasıl sınırlansın?", default: "Sadece bu repo, sadece Contents: write, süreli fine-grained token" }
+  - { id: D-03, question: "Ayrı önizleme (staging) ortamı gerekli mi?", default: "Hayır; yerelde pnpm preview yeterli" }
+
+constraints:
+  - "Backend yok; her şey statik GitHub Pages üzerinde çalışır."
+  - "Kişisel veri (GA4) yalnızca çerez izni sonrası toplanır (KVKK)."
+  - "Şimdilik adres tahaha.github.io/yapyapmatbaa; ileride kendi alan adı."
+
+external_parties:
+  - "Alan adı kayıt firması (alan adı satın alma, DNS)"

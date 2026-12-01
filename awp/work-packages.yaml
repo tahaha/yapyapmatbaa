@@ -1,0 +1,391 @@
+# awp/work-packages.yaml
+# Planın tek doğruluk kaynağı. PLAN.md bu dosyadan türetilir.
+# Alanların anlamı: references/wp-spec.md
+
+plan:
+  version: 1
+  approved: { by: "A", note: "2026-12-01 onaylandı; D-01, D-02, D-03 default ile karara bağlandı" }
+  active_wave: 1
+  critical_path:
+    hard: [WP-00, WP-11, WP-12, WP-40, WP-41]
+    soft: []
+  calibration: null
+
+decisions:
+  - id: D-01
+    question: "Test aracı ne olsun?"
+    default: "Vitest (Vite ile doğal uyumlu, ek config az)"
+    status: decided
+    decision: "Vitest"
+    origin: new
+    blocks: [WP-00]
+  - id: D-02
+    question: "Admin'in GitHub token'ı nasıl sınırlansın?"
+    default: "Sadece bu repo, sadece Contents: write izni, en fazla 90 gün süreli fine-grained token"
+    status: decided
+    decision: "Sadece bu repo, sadece Contents: write, en fazla 90 gün süreli fine-grained token"
+    origin: new
+    blocks: [WP-14]
+  - id: D-03
+    question: "Ayrı önizleme (staging) ortamı gerekli mi?"
+    default: "Hayır; yerelde pnpm build && pnpm preview yeterli"
+    status: decided
+    decision: "Ayrı önizleme yok; yerelde pnpm build && pnpm preview"
+    origin: new
+    blocks: [WP-00]
+  - id: D-10
+    question: "Barındırma ve backend"
+    default: null
+    status: decided
+    decision: "Backend yok; GitHub Pages + GitHub Actions"
+    origin: existing
+    blocks: []
+  - id: D-11
+    question: "Kalıcı veri nerede?"
+    default: null
+    status: decided
+    decision: "Repoya commit edilen JSON (public/site-data.json, public/admin-config.json), GitHub API ile yazılır"
+    origin: existing
+    blocks: []
+  - id: D-12
+    question: "Sipariş nasıl alınır?"
+    default: null
+    status: decided
+    decision: "Site üzerinden ödeme yok; sipariş WhatsApp mesajıyla"
+    origin: existing
+    blocks: []
+  - id: D-13
+    question: "Stack"
+    default: null
+    status: decided
+    decision: "React 19 + Vite 8 + Tailwind 4, pnpm"
+    origin: existing
+    blocks: []
+  - id: D-14
+    question: "Admin kimlik doğrulama"
+    default: null
+    status: decided
+    decision: "İstemci tarafı PBKDF2 hash kontrolü; asıl koruma GitHub token'ı (WP-14'te denetlenir)"
+    origin: existing
+    blocks: []
+
+work_packages:
+
+  # ---------- Dalga 0 · Temel ----------
+
+  - id: WP-00
+    title: İskelet onarımı
+    type: build
+    wave: 0
+    track: A
+    size: S
+    risk: R1
+    critical: hard
+    depends_on: []
+    decisions: [D-01, D-03]
+    scope:
+      - package.json
+      - vitest.config.js
+      - tests/
+      - .github/workflows/static.yml
+      - README.md
+      - pnpm-lock.yaml
+    outcome: Projede tek komutla çalışan testler var ve CI testler geçmeden siteyi yayınlamıyor.
+    acceptance:
+      - "pnpm test komutu yerelde çalışır ve en az bir duman testi (build çıktısında dist/index.html ve dist/sitemap.xml var) yeşildir."
+      - "static.yml'de test job'ı var; deploy job'ı ona bağlı (needs: test), test kırılırsa yayın yapılmaz. PR'larda sadece test çalışır."
+      - "README.md kurulum, geliştirme, test ve yayın komutlarını listeler."
+    context:
+      - awp/inventory.md#iskelet-denetimi
+      - .github/workflows/static.yml
+    shared_acceptance_with: []
+    gate: null
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: null
+    sessions_est: 1
+    sessions_actual: 1
+    status: in_review
+    detail: full
+    origin: existing
+    evidence:
+      - "Var olan: pnpm install && pnpm build hatasız (2026-12-01)"
+      - "Var olan: static.yml ile push sonrası canlı deploy (d140044 sonrası sitemap.xml 200)"
+    pr: null
+    note: "Eksik maddeler: test altyapısı, CI'da test adımı. Uçtan uca yayın maddesi WP-12'de. Bulgu: build/seoPlugin.js mutlak outDir'i join ile yanlış birleştiriyor (resolve olmalı); test göreli outDir ile çalışıyor. Düzeltmesi WP-12 kapsamında (scope'ta build/seoPlugin.js var)."
+
+  - id: WP-01
+    title: Yayın hattı (GitHub Pages)
+    type: build
+    wave: 0
+    outcome: main'e her push siteyi derleyip GitHub Pages'e yayınlar.
+    acceptance:
+      - "Push sonrası canlı site güncellenir."
+    evidence:
+      - ".github/workflows/static.yml"
+      - "d140044 push'u sonrası canlıda /sitemap.xml 200 (önceden yoktu)"
+    depends_on: [WP-00]
+    origin: existing
+    status: done
+    detail: baseline
+
+  - id: WP-05
+    title: Alan adı satın alma
+    type: build
+    wave: 0
+    track: A
+    size: S
+    risk: R1
+    critical: false
+    depends_on: []
+    decisions: []
+    scope: []
+    outcome: İşletmenin kendi alan adı satın alınmış ve DNS paneline erişim var.
+    acceptance:
+      - "Alan adı kayıtlı ve sahibi işletme."
+      - "DNS kayıtlarını düzenleyebildiğin bir panel var."
+    context: []
+    shared_acceptance_with: []
+    gate: { party: "Alan adı kayıt firması", note: "Satın alma ve DNS erişimi; kod işi değil" }
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: null
+    sessions_est: 1
+    sessions_actual: null
+    status: ready
+    detail: full
+    origin: new
+    evidence: []
+    pr: null
+    note: "Kullanıcı şimdilik github.io'da kalmak istiyor; gate erken başlatılsın diye Dalga 0'da."
+
+  # ---------- Dalga 1 · Çekirdek ----------
+
+  - id: WP-02
+    title: Katalog, ürün detayı ve SEO sayfaları
+    type: build
+    wave: 1
+    outcome: Ziyaretçi ürünleri kategoriyle listeler, detay ve fiyatı görür; her ürünün kendi statik sayfası var.
+    acceptance:
+      - "Ana sayfa, /urunler/ ve ürün detay sayfaları açılır."
+      - "Build her ürün için dist/urunler/<slug>/index.html ve sitemap üretir."
+    evidence:
+      - "Canlı: /, /urunler/, /urunler/kartvizit/ → 200 (2026-12-01)"
+      - "pnpm build: dist/urunler altında 6 ürün sayfası, sitemap.xml 9 URL"
+    depends_on: [WP-01]
+    origin: existing
+    status: done
+    detail: baseline
+
+  - id: WP-10
+    title: WhatsApp sipariş akışını testle sabitle
+    type: build
+    wave: 1
+    track: A
+    size: S
+    risk: R1
+    critical: false
+    depends_on: [WP-00]
+    decisions: []
+    scope:
+      - src/config/contact.js
+      - src/components/ProductDetail.jsx
+      - tests/
+    outcome: Ziyaretçi ürün detayındaki butondan doğru numaraya, ürün adı ve seçilen varyantı içeren bir WhatsApp mesajı başlatır.
+    acceptance:
+      - "createWhatsAppUrl, numaradaki boşluk/işaretleri temizler ve https://wa.me/<rakamlar>?text=... üretir (birim test)."
+      - "Ürün detayındaki mesaj ürün adını ve seçilen varyantı içerir (birim test)."
+      - "Numara boşsa buton gizlenir ya da uyarı verir; boş wa.me linki üretilmez."
+      - "Canlıda bir üründen butona basınca WhatsApp doğru numarayla açılır (elle, ekran görüntüsü PR'da)."
+    context:
+      - src/config/contact.js
+    shared_acceptance_with: []
+    gate: null
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: null
+    sessions_est: 1
+    sessions_actual: null
+    status: backlog
+    detail: full
+    origin: existing
+    evidence: []
+    pr: null
+    note: "Kod var, kanıt yok (doğrulanmadı)."
+
+  - id: WP-11
+    title: site-data.json sözleşmesini dosyaya çıkar
+    type: contract
+    wave: 1
+    track: A
+    size: S
+    risk: R1
+    critical: hard
+    depends_on: [WP-00]
+    decisions: []
+    scope:
+      - docs/site-data.schema.json
+    outcome: Yayınlanan site verisinin şekli tek bir şema dosyasında tanımlı ve hem admin hem build bu şemaya uyuyor.
+    acceptance:
+      - "docs/site-data.schema.json products, categories, campaigns, reviews, instagram, siteContent ve priceHistory alanlarını tanımlar."
+      - "Koddaki varsayılan verilerden üretilen örnek site-data.json şemaya karşı doğrulanır (test)."
+    context:
+      - src/AdminApp.jsx#L1890-L1910
+      - src/data/publishedData.js
+      - build/seoPlugin.js
+    shared_acceptance_with: []
+    gate: null
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: null
+    sessions_est: 1
+    sessions_actual: null
+    status: backlog
+    detail: full
+    origin: existing
+    evidence: []
+    pr: null
+    note: "Sözleşme şu an kodda örtük."
+
+  - id: WP-14
+    title: R2 denetimi — admin girişi ve GitHub token
+    type: build
+    wave: 1
+    track: A
+    size: S
+    risk: R2
+    critical: false
+    depends_on: [WP-00]
+    decisions: [D-02]
+    scope:
+      - src/config/admin.js
+      - src/lib/passwordHash.js
+      - src/lib/githubClient.js
+      - src/AdminApp.jsx
+    outcome: Admin paneline yetkisiz biri girse bile siteye yazamaz; token'ın kapsamı ve süresi sınırlı ve panelde nasıl alınacağı yazılı.
+    acceptance:
+      - "Doğru şifre girişe izin verir, yanlış şifre vermez (birim test, passwordHash)."
+      - "Token yokken ya da geçersizken yayınla/şifre değiştir hata mesajı verir, hiçbir şey yazmaz (test)."
+      - "Admin Ayarlar sayfasında D-02'deki token ayarları adım adım anlatılır."
+      - "Token sadece localStorage'da; repoya, site-data.json'a ya da loglara hiç yazılmaz (kod incelemesi + test)."
+      - "Çıkış yap, token'ı tarayıcıdan siler."
+    context:
+      - src/config/admin.js
+      - src/lib/githubClient.js
+    shared_acceptance_with: []
+    gate: null
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: "A (ertesi gün, taze gözle) + review agent"
+    sessions_est: 1
+    sessions_actual: null
+    status: backlog
+    detail: full
+    origin: existing
+    evidence: []
+    pr: null
+    note: "R2: yetki + dış yan etki (repoya yazma). Tek kişilik ekip; reviewer aynı kişi, ertesi gün."
+
+  - id: WP-12
+    title: Siteyi Yayınla akışını uçtan uca çalıştır
+    type: build
+    wave: 1
+    track: A
+    size: M
+    risk: R2
+    critical: hard
+    depends_on: [WP-11, WP-14]
+    decisions: []
+    scope:
+      - src/AdminApp.jsx
+      - src/lib/githubClient.js
+      - src/data/publishedData.js
+      - src/data/*Store.js
+      - build/seoPlugin.js
+    outcome: Admin'in yaptığı ürün/fiyat/içerik değişikliği "Siteyi Yayınla" ile birkaç dakika içinde tüm ziyaretçilere ve SEO sayfalarına yansır.
+    acceptance:
+      - "Yayınla, şemaya uyan public/site-data.json dosyasını main'e commit eder (githubClient mock'lu test)."
+      - "Şemaya uymayan veri yayınlanmaz, admin hata mesajı görür."
+      - "site-data.json varken ziyaretçi verisi oradan, yokken varsayılanlardan okunur (birim test)."
+      - "Admin'de eklenen yeni ürün için build dist/urunler/<slug>/index.html ve sitemap girdisi üretir (test)."
+      - "Canlıda: gerçek bir yayın sonrası /site-data.json 200 döner ve değişiklik gizli pencerede görünür."
+    context:
+      - awp/inventory.md
+      - docs/site-data.schema.json
+    shared_acceptance_with: []
+    gate: null
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: "A (ertesi gün, taze gözle) + review agent"
+    sessions_est: 2
+    sessions_actual: null
+    status: backlog
+    detail: full
+    origin: existing
+    evidence: []
+    pr: null
+    note: "Kod var ama hiç denenmemiş; canlıda site-data.json 404."
+
+  # ---------- Dalga 2 · Genişleme (taslak) ----------
+
+  - id: WP-20
+    title: KVKK, çerez izni ve GA4 doğrulaması
+    type: build
+    wave: 2
+    outcome: GA4 yalnızca izin sonrası yüklenir, KVKK metni gerçek işletme bilgilerini içerir ve WhatsApp tıklamaları ölçülür.
+    depends_on: [WP-00]
+    status: backlog
+    detail: stub
+
+  - id: WP-21
+    title: Admin şifre değiştirme akışını doğrula
+    type: build
+    wave: 2
+    outcome: Admin şifresini panelden değiştirir, yeni şifre yayından sonra tüm cihazlarda geçerli olur.
+    depends_on: [WP-14]
+    status: backlog
+    detail: stub
+
+  - id: WP-22
+    title: Admin içerik yönetimi testleri
+    type: build
+    wave: 2
+    outcome: Ürün, kategori, kampanya, yorum ve Instagram düzenlemeleri testlerle sabitlenir.
+    depends_on: [WP-12]
+    status: backlog
+    detail: stub
+
+  - id: WP-23
+    title: AdminApp.jsx'i bölme keşfi
+    type: explore
+    wave: 2
+    outcome: 2377 satırlık AdminApp.jsx'in parçalanıp parçalanmayacağına ve nasıl bölüneceğine karar verilir.
+    depends_on: [WP-22]
+    status: backlog
+    detail: stub
+
+  # ---------- Dalga 4 · Yayın (taslak) ----------
+
+  - id: WP-40
+    title: Kendi alan adına geçiş
+    type: build
+    wave: 4
+    outcome: Site kendi alan adında HTTPS ile açılır; siteUrl, kanonik adresler ve sitemap yeni adresi kullanır, eski adres yönlenir.
+    depends_on: [WP-05, WP-12]
+    status: backlog
+    detail: stub
+
+  - id: WP-41
+    title: Canlı yayın kontrolü
+    type: build
+    wave: 4
+    outcome: Kendi alan adında ana sayfa, ürün sayfaları, WhatsApp sipariş, admin yayınla ve KVKK uçtan uca kontrol edilir.
+    depends_on: [WP-10, WP-12, WP-20, WP-40]
+    status: backlog
+    detail: stub

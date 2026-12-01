@@ -16,8 +16,8 @@
 | Durum | WP'ler |
 |---|---|
 | Sürüyor | — |
-| İncelemede | WP-00 İskelet onarımı |
-| Hazır | WP-05 Alan adı satın alma |
+| İncelemede | WP-11 site-data sözleşmesi |
+| Hazır | WP-10 WhatsApp · WP-14 R2 denetimi · WP-05 Alan adı |
 | Karar bekliyor | D-01, D-03 (WP-00) · D-02 (WP-14) — hepsinin default'u var |
 | Dış onay bekliyor | WP-05 (alan adı) |
 
@@ -44,7 +44,7 @@ Kodda zaten verilmiş kararlar (D-10…D-14): backend yok / GitHub Pages · veri
 
 | ID | Başlık | Tip | Boyut | Risk | Kritik | Bağımlı | Durum |
 |---|---|---|---|---|---|---|---|
-| WP-00 | İskelet onarımı (test + CI test adımı + README) | build | S | R1 | kesin | — | in_review |
+| WP-00 | İskelet onarımı (test + CI test adımı + README) | build | S | R1 | kesin | — | done |
 | WP-01 | Yayın hattı | build | — | — | — | WP-00 | done (mevcut) |
 | WP-05 | Alan adı satın alma · dış onay | build | S | R1 | — | — | ready |
 
@@ -53,9 +53,9 @@ Kodda zaten verilmiş kararlar (D-10…D-14): backend yok / GitHub Pages · veri
 | ID | Başlık | Tip | Boyut | Risk | Kritik | Bağımlı | Durum |
 |---|---|---|---|---|---|---|---|
 | WP-02 | Katalog, ürün detayı ve SEO | build | — | — | — | WP-01 | done (mevcut) |
-| WP-10 | WhatsApp sipariş akışını testle sabitle | build | S | R1 | — | WP-00 | backlog |
-| WP-11 | site-data.json sözleşmesi | contract | S | R1 | kesin | WP-00 | backlog |
-| WP-14 | R2 denetimi: admin girişi ve GitHub token | build | S | R2 | — | WP-00 | backlog |
+| WP-10 | WhatsApp sipariş akışını testle sabitle | build | S | R1 | — | WP-00 | ready |
+| WP-11 | site-data.json sözleşmesi | contract | S | R1 | kesin | WP-00 | in_review |
+| WP-14 | R2 denetimi: admin girişi ve GitHub token | build | S | R2 | — | WP-00 | ready |
 | WP-12 | Siteyi Yayınla uçtan uca | build | M | R2 | kesin | WP-11, WP-14 | backlog |
 
 ### Dalga 2 ve sonrası · Taslak

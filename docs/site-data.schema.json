@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tahaha.github.io/yapyapmatbaa/site-data.schema.json",
+  "title": "site-data.json",
+  "description": "Admin panelindeki 'Siteyi Yayınla' butonunun public/site-data.json dosyasına yazdığı verinin sözleşmesi. Bu dosyayı sadece contract tipli WP değiştirir (bkz. CLAUDE.md). Alanlar src/data/*Store.js içindeki normalize fonksiyonlarının çıktısıyla aynıdır.",
+  "type": "object",
+  "required": ["updatedAt", "siteContent", "products", "categories", "campaigns", "reviews", "instagramPosts", "instagramSettings"],
+  "additionalProperties": false,
+  "properties": {
+    "$aciklama": { "type": "string" },
+    "updatedAt": { "$ref": "#/$defs/isoDateTime" },
+    "siteContent": { "$ref": "#/$defs/siteContent" },
+    "products": { "type": "array", "items": { "$ref": "#/$defs/product" } },
+    "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
+    "campaigns": { "type": "array", "items": { "$ref": "#/$defs/campaign" } },
+    "reviews": { "type": "array", "items": { "$ref": "#/$defs/review" } },
+    "instagramPosts": { "type": "array", "items": { "$ref": "#/$defs/instagramPost" } },
+    "instagramSettings": { "$ref": "#/$defs/instagramSettings" }
+  },
+
+  "$defs": {
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "dateOrEmpty": {
+      "description": "YYYY-MM-DD ya da boş (süresiz)",
+      "type": "string",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2}.*)?$"
+    },
+    "nonNegativeNumber": { "type": "number", "minimum": 0 },
+    "sortOrder": { "type": "number" },
+
+    "textSection": {
+      "description": "Ana sayfadaki düzenlenebilir metin bölümü (hero, services, cta, ...). Metin alanları serbesttir.",
+      "type": "object",
+      "additionalProperties": true
+    },
+
+    "siteContent": {
+      "type": "object",
+      "required": ["hero", "services", "howItWorks", "cta", "contact", "faq", "analytics", "footer"],
+      "additionalProperties": true,
+      "properties": {
+        "hero": { "$ref": "#/$defs/textSection" },
+        "services": { "$ref": "#/$defs/textSection" },
+        "cta": { "$ref": "#/$defs/textSection" },
+        "howItWorks": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["title", "description"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "contact": {
+          "type": "object",
+          "required": ["phone", "phoneHref", "whatsappNumber"],
+          "additionalProperties": true,
+          "properties": {
+            "phone": { "type": "string" },
+            "phoneHref": { "type": "string", "pattern": "^(tel:[\\d\\s+()-]+)?$" },
+            "whatsappNumber": {
+              "description": "Ülke koduyla (ör. 905431109543). Boşluk, +, parantez ve tire kabul edilir; wa.me linki üretilirken temizlenir (src/config/contact.js).",
+              "type": "string",
+              "pattern": "^[\\d\\s+()-]*$"
+            },
+            "productionLocation": { "type": "string" },
+            "address": { "type": "string" },
+            "mapsUrl": { "type": "string" },
+            "showMap": { "type": "boolean" },
+            "shippingInfo": { "type": "string" },
+            "email": { "type": "string" },
+            "workingHours": { "type": "string" }
+          }
+        },
+        "faq": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["question", "answer"],
+                "properties": {
+                  "question": { "type": "string" },
+                  "answer": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "analytics": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "gaId": {
+              "description": "Google Analytics 4 ölçüm kimliği ya da boş",
+              "type": "string",
+              "pattern": "^(G-[A-Z0-9]+)?$"
+            }
+          }
+        },
+        "footer": { "$ref": "#/$defs/textSection" }
+      }
+    },
+
+    "variant": {
+      "type": "object",
+      "required": ["id", "model", "image", "size", "quantity", "paper", "printing", "finish", "cut", "price", "active"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "model": { "type": "string" },
+        "image": { "type": "string" },
+        "size": { "type": "string" },
+        "quantity": { "type": "number", "minimum": 1 },
+        "paper": { "type": "string" },
+        "printing": { "type": "string" },
+        "finish": { "type": "string" },
+        "cut": { "type": "string" },
+        "price": { "$ref": "#/$defs/nonNegativeNumber" },
+        "active": { "type": "boolean" }
+      }
+    },
+
+    "product": {
+      "type": "object",
+      "required": [
+        "id", "slug", "name", "category", "categoryId", "description", "image", "gallery",
+        "active", "featured", "bestSeller", "deliveryTime", "sortOrder", "createdAt",
+        "features", "variants", "price", "quantity", "size"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "category": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "gallery": { "type": "array", "items": { "type": "string" } },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "deliveryTime": { "type": "string" },
+        "sortOrder": { "$ref": "#/$defs/sortOrder" },
+        "createdAt": { "type": "string" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "variants": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/variant" } },
+        "price": { "description": "Aktif varyantların en düşük fiyatı (türetilir)", "$ref": "#/$defs/nonNegativeNumber" },
+        "quantity": { "description": "İlk varyantın adedi (türetilir)", "type": "number" },
+        "size": { "description": "İlk varyantın ebadı (türetilir)", "type": "string" }
+      }
+    },
+
+    "category": {
+      "type": "object",
+      "required": ["id", "name", "slug", "description", "active", "sortOrder"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "description": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "$ref": "#/$defs/sortOrder" }
+      }
+    },
+
+    "campaign": {
+      "type": "object",
+      "required": ["id", "title", "description", "productSlug", "campaignPrice", "oldPrice", "badgeText", "startDate", "endDate", "active", "featured", "sortOrder"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "productSlug": { "type": "string" },
+        "campaignPrice": { "$ref": "#/$defs/nonNegativeNumber" },
+        "oldPrice": { "$ref": "#/$defs/nonNegativeNumber" },
+        "badgeText": { "type": "string" },
+        "startDate": { "$ref": "#/$defs/dateOrEmpty" },
+        "endDate": { "$ref": "#/$defs/dateOrEmpty" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "$ref": "#/$defs/sortOrder" }
+      }
+    },
+
+    "review": {
+      "type": "object",
+      "required": ["id", "name", "company", "text", "rating", "avatar", "active", "sortOrder"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "company": { "type": "string" },
+        "text": { "type": "string" },
+        "rating": { "type": "number", "minimum": 1, "maximum": 5 },
+        "avatar": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "$ref": "#/$defs/sortOrder" }
+      }
+    },
+
+    "instagramPost": {
+      "type": "object",
+      "required": ["id", "image", "caption", "link", "active", "sortOrder"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "image": { "type": "string" },
+        "caption": { "type": "string" },
+        "link": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "$ref": "#/$defs/sortOrder" }
+      }
+    },
+
+    "instagramSettings": {
+      "type": "object",
+      "required": ["profileUrl", "sectionTitle", "sectionBadge", "followButtonText"],
+      "additionalProperties": true,
+      "properties": {
+        "profileUrl": { "type": "string" },
+        "sectionTitle": { "type": "string" },
+        "sectionBadge": { "type": "string" },
+        "followButtonText": { "type": "string" }
+      }
+    }
+  }
+}

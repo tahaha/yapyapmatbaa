@@ -106,10 +106,12 @@ work_packages:
     reviewer: null
     sessions_est: 1
     sessions_actual: 1
-    status: in_review
+    status: done
     detail: full
     origin: existing
     evidence:
+      - "pnpm test: 4/4 yeşil (tests/build.smoke.test.js)"
+      - "CI run 46662783252 (baa4772): test ve build-and-deploy success"
       - "Var olan: pnpm install && pnpm build hatasız (2026-12-01)"
       - "Var olan: static.yml ile push sonrası canlı deploy (d140044 sonrası sitemap.xml 200)"
     pr: null
@@ -209,7 +211,7 @@ work_packages:
     reviewer: null
     sessions_est: 1
     sessions_actual: null
-    status: backlog
+    status: ready
     detail: full
     origin: existing
     evidence: []
@@ -228,9 +230,13 @@ work_packages:
     decisions: []
     scope:
       - docs/site-data.schema.json
+      - tests/site-data.schema.test.js
+      - package.json
+      - pnpm-lock.yaml
     outcome: Yayınlanan site verisinin şekli tek bir şema dosyasında tanımlı ve hem admin hem build bu şemaya uyuyor.
     acceptance:
-      - "docs/site-data.schema.json products, categories, campaigns, reviews, instagram, siteContent ve priceHistory alanlarını tanımlar."
+      - "docs/site-data.schema.json yayınla butonunun gönderdiği alanları tanımlar: $aciklama, updatedAt, siteContent, products, categories, campaigns, reviews, instagramPosts, instagramSettings (fiyat geçmişi yayınlanmıyor)."
+      - "Bozuk bir örnek (ör. fiyatı metin olan ürün) şema tarafından reddedilir (test)."
       - "Koddaki varsayılan verilerden üretilen örnek site-data.json şemaya karşı doğrulanır (test)."
     context:
       - src/AdminApp.jsx#L1890-L1910
@@ -243,13 +249,13 @@ work_packages:
     explore: null
     reviewer: null
     sessions_est: 1
-    sessions_actual: null
-    status: backlog
+    sessions_actual: 1
+    status: in_review
     detail: full
     origin: existing
     evidence: []
     pr: null
-    note: "Sözleşme şu an kodda örtük."
+    note: "ajv 8.20.0 (devDependency) kullanıcı onayıyla eklendi; ajv-formats eklenmedi, tarih pattern ile doğrulanıyor. Review: whatsappNumber/phoneHref pattern'leri kodun kabul ettiği biçime gevşetildi."
 
   - id: WP-14
     title: R2 denetimi — admin girişi ve GitHub token
@@ -284,7 +290,7 @@ work_packages:
     reviewer: "A (ertesi gün, taze gözle) + review agent"
     sessions_est: 1
     sessions_actual: null
-    status: backlog
+    status: ready
     detail: full
     origin: existing
     evidence: []
@@ -330,7 +336,7 @@ work_packages:
     origin: existing
     evidence: []
     pr: null
-    note: "Kod var ama hiç denenmemiş; canlıda site-data.json 404."
+    note: "Kod var ama hiç denenmemiş; canlıda site-data.json 404. WP-11 review: PublishBar nesnesini ortak buildSiteData() fonksiyonuna çıkar, testte onu kullan, yayından önce şemayla doğrula. seoPlugin outDir join→resolve düzeltmesi de burada."
 
   # ---------- Dalga 2 · Genişleme (taslak) ----------
 

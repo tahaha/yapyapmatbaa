@@ -63,6 +63,16 @@ describe('site-data.json şeması', () => {
     expect(validate(sample)).toBe(false);
   });
 
+  it('GA kimliğinde küçük harfi kabul eder (kodla aynı), yanlış öneki reddeder', () => {
+    const sample = buildSample();
+    sample.siteContent.analytics.gaId = 'g-abc123';
+    expect(validate(sample), errorsOf()).toBe(true);
+    sample.siteContent.analytics.gaId = 'G-ABC123';
+    expect(validate(sample), errorsOf()).toBe(true);
+    sample.siteContent.analytics.gaId = 'UA-12345';
+    expect(validate(sample)).toBe(false);
+  });
+
   it('bilinmeyen ürün alanını reddeder (yazım hatası koruması)', () => {
     const sample = buildSample();
     sample.products[0].prcie = 100;

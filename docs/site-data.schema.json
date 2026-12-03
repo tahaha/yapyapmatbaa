@@ -107,7 +107,7 @@
             "gaId": {
               "description": "Google Analytics 4 ölçüm kimliği ya da boş",
               "type": "string",
-              "pattern": "^(G-[A-Z0-9]+)?$"
+              "pattern": "^([Gg]-[A-Za-z0-9]+)?$"
             }
           }
         },

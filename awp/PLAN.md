@@ -18,16 +18,21 @@
 | Sürüyor | — |
 | İncelemede | WP-11 site-data sözleşmesi |
 | Hazır | WP-10 WhatsApp · WP-14 R2 denetimi · WP-05 Alan adı |
-| Karar bekliyor | D-01, D-03 (WP-00) · D-02 (WP-14) — hepsinin default'u var |
+| Karar bekliyor | — |
 | Dış onay bekliyor | WP-05 (alan adı) |
 
 ## Açık kararlar
 
-| ID | Soru | Default | Bloke ettiği |
+Açık karar yok.
+
+### Verilmiş kararlar
+
+| ID | Soru | Karar | İlgili WP |
 |---|---|---|---|
 | D-01 | Test aracı ne olsun? | Vitest | WP-00 |
-| D-02 | GitHub token nasıl sınırlansın? | Sadece bu repo, Contents: write, ≤90 gün | WP-14 |
-| D-03 | Ayrı önizleme ortamı gerekli mi? | Hayır, yerelde `pnpm preview` | WP-00 |
+| D-02 | GitHub token nasıl sınırlansın? | Fine-grained token: sadece bu repo, sadece Contents: write, en fazla 90 gün | WP-14 |
+| D-03 | Ayrı önizleme ortamı gerekli mi? | Hayır; yerelde `pnpm build && pnpm preview` | WP-00 |
+| D-15 | Şema doğrulaması hangi kütüphaneyle? | ajv 8.20.0, sadece devDependency | WP-11 |
 
 Kodda zaten verilmiş kararlar (D-10…D-14): backend yok / GitHub Pages · veri repoya commit edilen JSON · sipariş WhatsApp'tan · React+Vite+Tailwind · istemci tarafı admin girişi.
 

@@ -68,6 +68,13 @@ decisions:
     decision: "İstemci tarafı PBKDF2 hash kontrolü; asıl koruma GitHub token'ı (WP-14'te denetlenir)"
     origin: existing
     blocks: []
+  - id: D-15
+    question: "Şema doğrulaması hangi kütüphaneyle yapılsın?"
+    default: "ajv 8 (devDependency), ajv-formats olmadan"
+    status: decided
+    decision: "ajv 8.20.0, sadece devDependency; tarih alanları pattern ile doğrulanır"
+    origin: new
+    blocks: [WP-11]
 
 work_packages:
 
@@ -227,7 +234,7 @@ work_packages:
     risk: R1
     critical: hard
     depends_on: [WP-00]
-    decisions: []
+    decisions: [D-15]
     scope:
       - docs/site-data.schema.json
       - tests/site-data.schema.test.js
@@ -249,13 +256,13 @@ work_packages:
     explore: null
     reviewer: null
     sessions_est: 1
-    sessions_actual: 1
+    sessions_actual: 2
     status: in_review
     detail: full
     origin: existing
     evidence: []
     pr: null
-    note: "ajv 8.20.0 (devDependency) kullanıcı onayıyla eklendi; ajv-formats eklenmedi, tarih pattern ile doğrulanıyor. Review: whatsappNumber/phoneHref pattern'leri kodun kabul ettiği biçime gevşetildi."
+    note: "ajv 8.20.0 (devDependency) kullanıcı onayıyla eklendi (D-15); ajv-formats eklenmedi, tarih pattern ile doğrulanıyor. Review: whatsappNumber/phoneHref pattern'leri kodun kabul ettiği biçime gevşetildi. Acceptance ve scope değişikliği (priceHistory/instagram maddeleri yerine yeni liste) kullanıcı tarafından 2026-12-02'de onaylandı. Review agent (2026-12-02): gaId pattern'i kodla (analytics.js, /i) uyumlu olacak şekilde küçük harfe açıldı, test eklendi. A review'u 2026-12-03 tamam."
 
   - id: WP-14
     title: R2 denetimi — admin girişi ve GitHub token
@@ -336,7 +343,7 @@ work_packages:
     origin: existing
     evidence: []
     pr: null
-    note: "Kod var ama hiç denenmemiş; canlıda site-data.json 404. WP-11 review: PublishBar nesnesini ortak buildSiteData() fonksiyonuna çıkar, testte onu kullan, yayından önce şemayla doğrula. seoPlugin outDir join→resolve düzeltmesi de burada."
+    note: "Kod var ama hiç denenmemiş; canlıda site-data.json 404. WP-11 review: PublishBar nesnesini ortak buildSiteData() fonksiyonuna çıkar, testte onu kullan, yayından önce şemayla doğrula. seoPlugin outDir join→resolve düzeltmesi de burada. WP-11 review agent: admin şemanın reddedeceği veriyi kaydedebiliyor (harf/rakamsız addan boş slug — productStore.js slugify; normalizeVariant negatif fiyat/adedi geçiriyor, form min'i sadece tarayıcıda). Yayın öncesi doğrulamada admin bunlar için anlaşılır hata mesajı görmeli."
 
   # ---------- Dalga 2 · Genişleme (taslak) ----------
 

@@ -306,7 +306,7 @@ work_packages:
     evidence:
       - "pnpm test: 22/22 yeşil (tests/admin-auth.test.js 12 yeni test; ilk çalıştırmada 2 test kırmızıydı, düzeltmeden sonra yeşil)"
       - "Review agent (2026-12-04): onay; 5 acceptance maddesi karşılandı"
-    pr: null
+    pr: 3
     note: "R2: yetki + dış yan etki (repoya yazma). Tek kişilik ekip; reviewer aynı kişi, ertesi gün. Kabul edilen risk (review bulgu 1): token localStorage'da kalır, sadece Çıkış Yap siler; sekme çıkışsız kapanırsa aynı tarayıcıya erişen biri yazabilir. Token'ı sessionStorage'a taşımak yeni karar gerektirir. Açık küçük notlar: (2) D-02 kapsamı/süresi teknik olarak denetlenmiyor, sadece anlatılıyor; (3) 'sessionStorage'a yazılmaz' testi bir şey kanıtlamıyor, console spy testi eklenebilir; (5) logoutAdmin hata fırlatırsa ekran panelde kalır, try/finally eklenebilir. Şema doğrulaması olmadan yayın: WP-12."
 
   - id: WP-12

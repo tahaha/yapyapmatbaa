@@ -41,6 +41,7 @@ import {
   adminConfigPath,
   adminSessionKey,
   loadAdminConfig,
+  logoutAdmin,
   verifyAdminCredentials,
 } from './config/admin.js';
 import { createPasswordRecord, validateNewPassword, verifyPasswordRecord } from './lib/passwordHash.js';
@@ -2046,7 +2047,7 @@ function GitHubConnectionCard({ settings, onChange }) {
     <SettingsCard
       icon={GitBranch}
       title="GitHub baglantisi"
-      description="Panelin degisiklikleri kalici olarak kaydedebilmesi icin repoya yazma izni olan bir GitHub token gerekir. Token yalnizca bu tarayicida saklanir, repoya yazilmaz."
+      description="Panelin degisiklikleri kalici olarak kaydedebilmesi icin repoya yazma izni olan bir GitHub token gerekir. Token yalnizca bu tarayicida saklanir, repoya yazilmaz ve Cikis Yap ile silinir."
     >
       <div className="mb-5 flex items-center gap-2 text-sm font-bold">
         <span className={`h-2.5 w-2.5 rounded-full ${connected ? 'bg-[#17c964]' : 'bg-slate-300'}`} />
@@ -2062,11 +2063,19 @@ function GitHubConnectionCard({ settings, onChange }) {
             </a>{' '}
             sayfasini acin.
           </li>
-          <li>Bir ad ve sure (ornegin 1 yil) secin.</li>
-          <li><b>Repository access</b> → <b>Only select repositories</b> → <b>{form.repo || 'yapyapmatbaa'}</b>.</li>
-          <li><b>Permissions</b> → <b>Contents</b> → <b>Read and write</b>. Baska izin vermeyin.</li>
-          <li><b>Generate token</b> ile olusturup asagiya yapistirin.</li>
+          <li>Bir ad verin. <b>Expiration</b> olarak en fazla <b>90 gun</b> secin; suresiz token olusturmayin.</li>
+          <li><b>Repository access</b> → <b>Only select repositories</b> → yalnizca <b>{form.repo || 'yapyapmatbaa'}</b>. Baska repo secmeyin.</li>
+          <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> → <b>Read and write</b>. Baska hicbir izin vermeyin.</li>
+          <li><b>Generate token</b> ile olusturup asagiya yapistirin. Token'i baska bir yere (not, e-posta, mesaj) kaydetmeyin.</li>
         </ol>
+        <p className="mt-3">
+          <b>Paylasilan ya da baskasinin bilgisayarinda isiniz bitince mutlaka Cikis Yap&apos;a basin.</b> Sekmeyi kapatmak token&apos;i silmez;
+          cikis yapilmazsa ayni tarayiciyi kullanan biri siteye yazabilir.
+        </p>
+        <p className="mt-3">
+          Sure doldugunda panel &quot;Token gecersiz veya suresi dolmus&quot; der. Ayni adimlarla yeni token olusturup buraya yapistirin;
+          eskisini GitHub&apos;daki token listesinden silin. Token&apos;in calindigindan supheleniyorsaniz hemen GitHub&apos;dan silin.
+        </p>
       </details>
 
       <form onSubmit={handleSave} className="grid gap-4 sm:grid-cols-3">
@@ -2369,8 +2378,11 @@ export default function AdminApp() {
   );
 
   const logout = () => {
-    sessionStorage.removeItem(adminSessionKey);
-    setAuthenticated(false);
+    try {
+      logoutAdmin();
+    } finally {
+      setAuthenticated(false);
+    }
   };
 
   return authenticated ? <AdminPanel onLogout={logout} /> : <Login onLogin={() => setAuthenticated(true)} />;

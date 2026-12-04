@@ -257,11 +257,13 @@ work_packages:
     reviewer: null
     sessions_est: 1
     sessions_actual: 2
-    status: in_review
+    status: done
     detail: full
     origin: existing
-    evidence: []
-    pr: null
+    evidence:
+      - "pnpm test: tests/site-data.schema.test.js yeşil"
+      - "PR #2 main'e birleştirildi (4b3fb87)"
+    pr: 2
     note: "ajv 8.20.0 (devDependency) kullanıcı onayıyla eklendi (D-15); ajv-formats eklenmedi, tarih pattern ile doğrulanıyor. Review: whatsappNumber/phoneHref pattern'leri kodun kabul ettiği biçime gevşetildi. Acceptance ve scope değişikliği (priceHistory/instagram maddeleri yerine yeni liste) kullanıcı tarafından 2026-12-02'de onaylandı. Review agent (2026-12-02): gaId pattern'i kodla (analytics.js, /i) uyumlu olacak şekilde küçük harfe açıldı, test eklendi. A review'u 2026-12-03 tamam."
 
   - id: WP-14
@@ -279,6 +281,7 @@ work_packages:
       - src/lib/passwordHash.js
       - src/lib/githubClient.js
       - src/AdminApp.jsx
+      - tests/
     outcome: Admin paneline yetkisiz biri girse bile siteye yazamaz; token'ın kapsamı ve süresi sınırlı ve panelde nasıl alınacağı yazılı.
     acceptance:
       - "Doğru şifre girişe izin verir, yanlış şifre vermez (birim test, passwordHash)."
@@ -296,13 +299,15 @@ work_packages:
     explore: null
     reviewer: "A (ertesi gün, taze gözle) + review agent"
     sessions_est: 1
-    sessions_actual: null
-    status: ready
+    sessions_actual: 1
+    status: in_review
     detail: full
     origin: existing
-    evidence: []
-    pr: null
-    note: "R2: yetki + dış yan etki (repoya yazma). Tek kişilik ekip; reviewer aynı kişi, ertesi gün."
+    evidence:
+      - "pnpm test: 23/23 yeşil (tests/admin-auth.test.js 13 test; düzeltmeden önce kırmızı olan 3 test sonra yeşil)"
+      - "Review agent (2026-12-04): onay; 5 acceptance maddesi karşılandı"
+    pr: 3
+    note: "R2: yetki + dış yan etki (repoya yazma). Tek kişilik ekip; reviewer aynı kişi, ertesi gün. Kabul edilen risk (review bulgu 1): token localStorage'da kalır, sadece Çıkış Yap siler; sekme çıkışsız kapanırsa aynı tarayıcıya erişen biri yazabilir. Token'ı sessionStorage'a taşımak yeni karar gerektirir; Ayarlar'a 'paylaşılan bilgisayarda mutlaka Çıkış Yap' uyarısı eklendi. Açık not: (2) D-02 kapsamı/süresi teknik olarak denetlenmiyor, sadece anlatılıyor. Düzeltilen notlar: (3) zayıf test yerine console spy testi; (5) localStorage yazılamazsa da token siliniyor, çıkış try/finally ile her durumda ekranı kapatıyor. Şema doğrulaması olmadan yayın: WP-12."
 
   - id: WP-12
     title: Siteyi Yayınla akışını uçtan uca çalıştır

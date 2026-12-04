@@ -16,8 +16,8 @@
 | Durum | WP'ler |
 |---|---|
 | Sürüyor | — |
-| İncelemede | WP-11 site-data sözleşmesi |
-| Hazır | WP-10 WhatsApp · WP-14 R2 denetimi · WP-05 Alan adı |
+| İncelemede | WP-14 R2 denetimi (A'nın ertesi gün review'u bekleniyor) |
+| Hazır | WP-10 WhatsApp · WP-05 Alan adı |
 | Karar bekliyor | — |
 | Dış onay bekliyor | WP-05 (alan adı) |
 
@@ -59,8 +59,8 @@ Kodda zaten verilmiş kararlar (D-10…D-14): backend yok / GitHub Pages · veri
 |---|---|---|---|---|---|---|---|
 | WP-02 | Katalog, ürün detayı ve SEO | build | — | — | — | WP-01 | done (mevcut) |
 | WP-10 | WhatsApp sipariş akışını testle sabitle | build | S | R1 | — | WP-00 | ready |
-| WP-11 | site-data.json sözleşmesi | contract | S | R1 | kesin | WP-00 | in_review |
-| WP-14 | R2 denetimi: admin girişi ve GitHub token | build | S | R2 | — | WP-00 | ready |
+| WP-11 | site-data.json sözleşmesi | contract | S | R1 | kesin | WP-00 | done |
+| WP-14 | R2 denetimi: admin girişi ve GitHub token | build | S | R2 | — | WP-00 | in_review |
 | WP-12 | Siteyi Yayınla uçtan uca | build | M | R2 | kesin | WP-11, WP-14 | backlog |
 
 ### Dalga 2 ve sonrası · Taslak

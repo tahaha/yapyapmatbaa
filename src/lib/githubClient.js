@@ -38,7 +38,12 @@ export function saveGitHubSettings(settings) {
 }
 
 export function clearGitHubToken() {
-  saveGitHubSettings({ ...getGitHubSettings(), token: '' });
+  try {
+    saveGitHubSettings({ ...getGitHubSettings(), token: '' });
+  } catch {
+    // Yazılamıyorsa (kota dolu, gizli mod) kaydı tümden sil: token kalmasın.
+    try { localStorage.removeItem(settingsKey); } catch { /* yapılacak başka bir şey yok */ }
+  }
 }
 
 export function isGitHubConfigured(settings = getGitHubSettings()) {
@@ -63,6 +68,10 @@ function base64ToUtf8(b64) {
 }
 
 async function request(settings, path, options = {}) {
+  // Token ya da repo bilgisi yoksa GitHub'a hiç istek atma.
+  if (!isGitHubConfigured(settings)) {
+    throw new Error('GitHub baglantisi kurulmamis. Once Ayarlar sayfasindan token ekleyin.');
+  }
   const response = await fetch(`https://api.github.com${path}`, {
     ...options,
     headers: {

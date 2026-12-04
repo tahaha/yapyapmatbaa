@@ -2069,6 +2069,10 @@ function GitHubConnectionCard({ settings, onChange }) {
           <li><b>Generate token</b> ile olusturup asagiya yapistirin. Token'i baska bir yere (not, e-posta, mesaj) kaydetmeyin.</li>
         </ol>
         <p className="mt-3">
+          <b>Paylasilan ya da baskasinin bilgisayarinda isiniz bitince mutlaka Cikis Yap&apos;a basin.</b> Sekmeyi kapatmak token&apos;i silmez;
+          cikis yapilmazsa ayni tarayiciyi kullanan biri siteye yazabilir.
+        </p>
+        <p className="mt-3">
           Sure doldugunda panel &quot;Token gecersiz veya suresi dolmus&quot; der. Ayni adimlarla yeni token olusturup buraya yapistirin;
           eskisini GitHub&apos;daki token listesinden silin. Token&apos;in calindigindan supheleniyorsaniz hemen GitHub&apos;dan silin.
         </p>
@@ -2374,8 +2378,11 @@ export default function AdminApp() {
   );
 
   const logout = () => {
-    logoutAdmin();
-    setAuthenticated(false);
+    try {
+      logoutAdmin();
+    } finally {
+      setAuthenticated(false);
+    }
   };
 
   return authenticated ? <AdminPanel onLogout={logout} /> : <Login onLogin={() => setAuthenticated(true)} />;

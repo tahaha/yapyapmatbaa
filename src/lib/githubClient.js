@@ -38,7 +38,12 @@ export function saveGitHubSettings(settings) {
 }
 
 export function clearGitHubToken() {
-  saveGitHubSettings({ ...getGitHubSettings(), token: '' });
+  try {
+    saveGitHubSettings({ ...getGitHubSettings(), token: '' });
+  } catch {
+    // Yazılamıyorsa (kota dolu, gizli mod) kaydı tümden sil: token kalmasın.
+    try { localStorage.removeItem(settingsKey); } catch { /* yapılacak başka bir şey yok */ }
+  }
 }
 
 export function isGitHubConfigured(settings = getGitHubSettings()) {

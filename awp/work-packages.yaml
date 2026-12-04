@@ -304,10 +304,10 @@ work_packages:
     detail: full
     origin: existing
     evidence:
-      - "pnpm test: 22/22 yeşil (tests/admin-auth.test.js 12 yeni test; ilk çalıştırmada 2 test kırmızıydı, düzeltmeden sonra yeşil)"
+      - "pnpm test: 23/23 yeşil (tests/admin-auth.test.js 13 test; düzeltmeden önce kırmızı olan 3 test sonra yeşil)"
       - "Review agent (2026-12-04): onay; 5 acceptance maddesi karşılandı"
     pr: 3
-    note: "R2: yetki + dış yan etki (repoya yazma). Tek kişilik ekip; reviewer aynı kişi, ertesi gün. Kabul edilen risk (review bulgu 1): token localStorage'da kalır, sadece Çıkış Yap siler; sekme çıkışsız kapanırsa aynı tarayıcıya erişen biri yazabilir. Token'ı sessionStorage'a taşımak yeni karar gerektirir. Açık küçük notlar: (2) D-02 kapsamı/süresi teknik olarak denetlenmiyor, sadece anlatılıyor; (3) 'sessionStorage'a yazılmaz' testi bir şey kanıtlamıyor, console spy testi eklenebilir; (5) logoutAdmin hata fırlatırsa ekran panelde kalır, try/finally eklenebilir. Şema doğrulaması olmadan yayın: WP-12."
+    note: "R2: yetki + dış yan etki (repoya yazma). Tek kişilik ekip; reviewer aynı kişi, ertesi gün. Kabul edilen risk (review bulgu 1): token localStorage'da kalır, sadece Çıkış Yap siler; sekme çıkışsız kapanırsa aynı tarayıcıya erişen biri yazabilir. Token'ı sessionStorage'a taşımak yeni karar gerektirir; Ayarlar'a 'paylaşılan bilgisayarda mutlaka Çıkış Yap' uyarısı eklendi. Açık not: (2) D-02 kapsamı/süresi teknik olarak denetlenmiyor, sadece anlatılıyor. Düzeltilen notlar: (3) zayıf test yerine console spy testi; (5) localStorage yazılamazsa da token siliniyor, çıkış try/finally ile her durumda ekranı kapatıyor. Şema doğrulaması olmadan yayın: WP-12."
 
   - id: WP-12
     title: Siteyi Yayınla akışını uçtan uca çalıştır

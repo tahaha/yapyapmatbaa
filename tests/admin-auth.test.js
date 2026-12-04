@@ -137,10 +137,23 @@ describe('token sızmaz', () => {
     expect(options.headers.Authorization).toBe(`Bearer ${FAKE_TOKEN}`);
   });
 
-  it('token sessionStorage’a yazılmaz, sadece localStorage’da durur', () => {
+  it('başarılı ve hatalı yazmada token konsola (log) yazılmaz', async () => {
+    const methods = ['log', 'info', 'warn', 'error', 'debug'];
+    const spies = methods.map((method) => vi.spyOn(console, method).mockImplementation(() => {}));
     saveGitHubSettings({ owner: 'tahaha', repo: 'yapyapmatbaa', branch: 'main', token: FAKE_TOKEN });
-    expect(local.dump()).toContain(FAKE_TOKEN);
-    expect(session.dump()).not.toContain(FAKE_TOKEN);
+
+    vi.stubGlobal('fetch', vi.fn(async (url, options = {}) => {
+      if (options.method === 'PUT') return jsonResponse(200, { commit: { sha: 'abc' } });
+      return jsonResponse(404, { message: 'Not Found' });
+    }));
+    await writeRepoFile('public/site-data.json', '{}\n', 'test');
+
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(401, { message: 'Bad credentials' })));
+    await writeRepoFile('public/site-data.json', '{}\n', 'test').catch(() => {});
+
+    const logged = spies.flatMap((spy) => spy.mock.calls.flat()).map(String).join('\n');
+    expect(logged).not.toContain(FAKE_TOKEN);
+    spies.forEach((spy) => spy.mockRestore());
   });
 });
 
@@ -155,5 +168,15 @@ describe('çıkış (logoutAdmin)', () => {
     expect(getGitHubSettings().token).toBe('');
     expect(local.dump()).not.toContain(FAKE_TOKEN);
     expect(getGitHubSettings().repo).toBe('yapyapmatbaa');
+  });
+
+  it('localStorage yazılamazsa (kota dolu, gizli mod) yine de token’ı siler ve hata fırlatmaz', () => {
+    session.setItem(adminSessionKey, 'authenticated');
+    saveGitHubSettings({ owner: 'tahaha', repo: 'yapyapmatbaa', branch: 'main', token: FAKE_TOKEN });
+    local.setItem = () => { throw new Error('QuotaExceededError'); };
+
+    expect(() => logoutAdmin()).not.toThrow();
+    expect(session.getItem(adminSessionKey)).toBeNull();
+    expect(local.dump()).not.toContain(FAKE_TOKEN);
   });
 });

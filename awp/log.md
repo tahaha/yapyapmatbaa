@@ -6,6 +6,8 @@
 ## explore
 
 ## refine
+2026-12-04 · WP-14 · in_review · 1 oturum. Token yoksa GitHub'a istek yok, çıkış token'ı siliyor, token adımları D-02'ye göre; 12 test. Review agent: onay. Kabul edilen risk: token çıkışsız kapanan sekmede localStorage'da kalır.
+2026-12-04 · WP-11 · done. A review'u 2026-12-03 tamam, PR #2 main'e birleştirildi (4b3fb87). WP-12'nin önünde artık sadece WP-14 var.
 2026-12-01 · WP-11 · in_review · 1 oturum. Şema + 5 test, ajv eklendi. Reviewer agent: onay; telefon/WhatsApp pattern'leri gevşetildi. Açık not: slugify harf/rakamsız addan boş slug üretiyor (şema reddeder), ileride admin doğrulaması.
 2026-12-01 · WP-00 · done. CI run 46662783252 yeşil, kullanıcı review'u tamam. WP-10, WP-11, WP-14 ready.
 2026-12-01 · WP-00 · /code-review: 4 bulgu düzeltildi (production build, ürün sayısı şartı kaldırıldı, kapsam güncellendi, PR'da test job'ı). seoPlugin bulgusu WP-12'de.

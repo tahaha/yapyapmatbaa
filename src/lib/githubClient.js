@@ -63,6 +63,10 @@ function base64ToUtf8(b64) {
 }
 
 async function request(settings, path, options = {}) {
+  // Token ya da repo bilgisi yoksa GitHub'a hiç istek atma.
+  if (!isGitHubConfigured(settings)) {
+    throw new Error('GitHub baglantisi kurulmamis. Once Ayarlar sayfasindan token ekleyin.');
+  }
   const response = await fetch(`https://api.github.com${path}`, {
     ...options,
     headers: {

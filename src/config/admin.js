@@ -10,6 +10,7 @@
  */
 import { assetHref } from '../routing/sitePaths.js';
 import { verifyPasswordRecord } from '../lib/passwordHash.js';
+import { clearGitHubToken } from '../lib/githubClient.js';
 
 export const adminConfigPath = 'public/admin-config.json';
 export const adminSessionKey = 'yapyapmatbaa_admin_session_v2';
@@ -37,6 +38,12 @@ export function loadAdminConfig({ force = false } = {}) {
       });
   }
   return configPromise;
+}
+
+/** Oturumu kapatır ve GitHub token'ını bu tarayıcıdan siler (repo ayarları kalır). */
+export function logoutAdmin() {
+  sessionStorage.removeItem(adminSessionKey);
+  clearGitHubToken();
 }
 
 /** Kullanıcı adı ve şifreyi doğrular. */

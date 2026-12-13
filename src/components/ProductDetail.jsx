@@ -1,20 +1,16 @@
 import { Check, Clock, FileCheck2, MessageCircle, Palette, Truck } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { createWhatsAppUrl } from '../config/contact.js';
+import { createWhatsAppUrl, hasWhatsAppNumber } from '../config/contact.js';
 import { formatPrice } from '../data/productStore.js';
+import {
+  buildOrderMessage,
+  formatChangeNote,
+  getSelectors,
+  isOptionAvailable,
+  pickVariant,
+} from '../lib/orderMessage.js';
 import ProductImage, { resolveImageSrc } from './ProductImage.jsx';
 import VariantSelector from './VariantSelector.jsx';
-
-const selectorFields = [
-  ['model', 'Model'],
-  ['size', 'Ebat'],
-  ['quantity', 'Adet'],
-  ['finish', 'Yüzey'],
-  ['cut', 'Kesim'],
-];
-
-const uniqueValues = (variants, field) =>
-  [...new Set(variants.map((v) => v[field]).filter((v) => v !== undefined && v !== ''))];
 
 export default function ProductDetail({ product }) {
   // Yalnızca aktif varyantları göster
@@ -27,54 +23,30 @@ export default function ProductDetail({ product }) {
   const [variant, setVariant] = useState(displayVariants[0]);
   const [designChoice, setDesignChoice] = useState('design-support');
   const [activeImage, setActiveImage] = useState(0);
+  const [changeNote, setChangeNote] = useState('');
 
   // Ana görsel (varyanta özel varsa o) + galeri görselleri
   const images = [variant.image || product.image, ...(product.gallery || [])].filter(Boolean);
   const currentImage = images[activeImage] || images[0];
 
   // Kartvizit: model seçici; diğerleri: ebat, adet, yüzey, kesim
-  const selectors = useMemo(
-    () =>
-      (product.slug === 'kartvizit' ? selectorFields.slice(0, 1) : selectorFields.slice(1)).map(
-        ([field, label]) => ({
-          field,
-          label,
-          options: uniqueValues(displayVariants, field),
-        }),
-      ),
-    [product.slug, displayVariants],
-  );
+  const selectors = useMemo(() => getSelectors(product, displayVariants), [product, displayVariants]);
 
   const selectVariant = (field, value) => {
-    const otherFields = selectors
-      .filter((s) => s.field !== field && s.options.length > 1)
-      .map((s) => s.field);
-    const exact = displayVariants.find(
-      (c) => c[field] === value && otherFields.every((other) => c[other] === variant[other]),
-    );
-    const next = exact || displayVariants.find((c) => c[field] === value) || variant;
+    const { variant: next, changes } = pickVariant({
+      variants: displayVariants,
+      selectors,
+      current: variant,
+      field,
+      value,
+    });
     if (next.image) setActiveImage(0);
     setVariant(next);
+    setChangeNote(formatChangeNote(changes));
   };
 
-  const designText = designChoice === 'file-ready' ? 'Dosyam hazır' : 'Tasarım desteği istiyorum';
-  const messageLines = [
-    'Merhaba, YapyapMatbaa üzerinden fiyat almak istiyorum.',
-    '',
-    `Ürün: ${product.name}`,
-    variant.model && `Model: ${variant.model}`,
-    variant.size && `Ebat: ${variant.size}`,
-    `Adet: ${new Intl.NumberFormat('tr-TR').format(variant.quantity)}`,
-    variant.paper && `Kağıt: ${variant.paper}`,
-    variant.printing && `Baskı: ${variant.printing}`,
-    variant.finish && `Yüzey: ${variant.finish}`,
-    variant.cut && `Kesim: ${variant.cut}`,
-    `Fiyat: ${formatPrice(variant.price)}`,
-    product.deliveryTime && `Tahmini Teslim: ${product.deliveryTime}`,
-    `Tasarım: ${designText}`,
-  ]
-    .filter(Boolean)
-    .join('\n');
+  const messageLines = buildOrderMessage({ product, variant, designChoice });
+  const canOrder = hasWhatsAppNumber();
 
   const specs = [
     ['Baskı', variant.printing],
@@ -132,6 +104,15 @@ export default function ProductDetail({ product }) {
               label={selector.label}
               options={selector.options}
               value={variant[selector.field]}
+              isAvailable={(value) =>
+                isOptionAvailable({
+                  variants: displayVariants,
+                  selectors,
+                  current: variant,
+                  field: selector.field,
+                  value,
+                })
+              }
               onChange={(value) => selectVariant(selector.field, value)}
             />
           ))}
@@ -139,7 +120,12 @@ export default function ProductDetail({ product }) {
 
         <div className="mt-7 rounded-3xl bg-[#071b2b] p-5 text-white sm:p-6">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Seçiminize göre fiyat</p>
-          <p className="mt-1 text-4xl font-black tracking-[-0.05em] text-[#54e98f]">{formatPrice(variant.price)}</p>
+          <p className="mt-1 text-4xl font-black tracking-[-0.05em] text-[#54e98f]" aria-live="polite">
+            {formatPrice(variant.price)}
+          </p>
+          <p className={`text-sm font-bold text-[#ffd479] ${changeNote ? 'mt-2' : ''}`} role="status">
+            {changeNote}
+          </p>
           <p className="mt-2 text-xs leading-5 text-slate-400">Kargo ücreti teslimat iline göre ayrıca hesaplanır.</p>
         </div>
 
@@ -197,14 +183,20 @@ export default function ProductDetail({ product }) {
               ))}
             </div>
           </div>
-          <a
-            href={createWhatsAppUrl(messageLines)}
-            target="_blank"
-            rel="noreferrer"
-            className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#17c964] px-6 py-4 font-extrabold text-[#061c13] shadow-[0_12px_28px_rgba(23,201,100,.25)] transition hover:-translate-y-1 hover:bg-[#21d970] lg:w-auto"
-          >
-            <MessageCircle size={21} /> WhatsApp'tan Sipariş Ver
-          </a>
+          {canOrder ? (
+            <a
+              href={createWhatsAppUrl(messageLines)}
+              target="_blank"
+              rel="noreferrer"
+              className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#17c964] px-6 py-4 font-extrabold text-[#061c13] shadow-[0_12px_28px_rgba(23,201,100,.25)] transition hover:-translate-y-1 hover:bg-[#21d970] lg:w-auto"
+            >
+              <MessageCircle size={21} /> WhatsApp'tan Sipariş Ver
+            </a>
+          ) : (
+            <p className="rounded-2xl border border-slate-300 bg-white px-5 py-4 text-sm font-bold text-slate-700 lg:max-w-xs">
+              WhatsApp siparişi şu an kapalı. Lütfen daha sonra tekrar deneyin.
+            </p>
+          )}
         </div>
       </section>
     </div>

@@ -230,7 +230,7 @@ work_packages:
     reviewer: null
     sessions_est: 1
     sessions_actual: 1
-    status: in_review
+    status: done
     detail: full
     origin: existing
     evidence: []
@@ -451,8 +451,8 @@ work_packages:
     explore: null
     reviewer: null
     sessions_est: 1
-    sessions_actual: null
-    status: backlog
+    sessions_actual: 1
+    status: in_review
     detail: full
     origin: new
     evidence: []
@@ -497,7 +497,7 @@ work_packages:
     reviewer: null
     sessions_est: 1
     sessions_actual: 1
-    status: in_review
+    status: done
     detail: full
     origin: new
     evidence: []

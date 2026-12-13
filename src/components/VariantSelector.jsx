@@ -5,7 +5,7 @@ export default function VariantSelector({ label, options, value, onChange, isAva
   if (options.length <= 1) return null;
   return (
     <fieldset>
-      <legend className="mb-2.5 text-sm font-extrabold text-[#102331]">{label}</legend>
+      <legend className="mb-2.5 text-sm font-extrabold text-ink">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
           const selected = value === option;
@@ -19,12 +19,12 @@ export default function VariantSelector({ label, options, value, onChange, isAva
               disabled={!available}
               aria-pressed={selected}
               title={available ? undefined : 'Bu seçimle mevcut değil'}
-              className={`min-h-11 rounded-xl border px-3.5 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#17c964]/20 ${
+              className={`min-h-11 rounded-xl border px-3.5 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/20 ${
                 selected
-                  ? 'border-[#17c964] bg-[#edf9f2] text-[#087a3a]'
+                  ? 'border-ink bg-ink text-card'
                   : available
-                    ? 'border-slate-200 bg-white text-slate-600 hover:border-[#17c964]/60'
-                    : 'cursor-not-allowed border-dashed border-slate-300 bg-slate-50 text-slate-600 line-through'
+                    ? 'border-rule-control bg-card text-ink hover:border-ink'
+                    : 'cursor-not-allowed border-dashed border-rule-control bg-paper text-ink-muted line-through'
               }`}
             >
               {formatOption(option)}

@@ -500,6 +500,7 @@ work_packages:
     detail: full
     origin: new
     evidence: []
+    pr: 10
     pr: null
     note: "PR hedefi design/c6. Üç WP bitince design/c6 → main tek PR (D-16). Dışarıda: F26 harita iframe'i (WP-20), F15 kargo metni / F24 hero başlığı / F25 yorum sunumu içerik kararı (admin), F13 terim açıklamaları (ürün verisi)."
 

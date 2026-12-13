@@ -210,6 +210,7 @@ work_packages:
       - src/config/contact.js
       - src/components/ProductDetail.jsx
       - src/components/VariantSelector.jsx
+      - src/lib/orderMessage.js
       - tests/
     outcome: Ziyaretçi ürün detayındaki butondan doğru numaraya, ürün adı ve gerçekten seçtiği varyantı içeren bir WhatsApp mesajı başlatır; seçimi habersiz değişmez.
     acceptance:
@@ -228,13 +229,13 @@ work_packages:
     explore: null
     reviewer: null
     sessions_est: 1
-    sessions_actual: null
-    status: ready
+    sessions_actual: 1
+    status: in_review
     detail: full
     origin: existing
     evidence: []
-    pr: null
-    note: "Kod var, kanıt yok (doğrulanmadı). 2026-12-13: Impeccable incelemesindeki F1 eklendi (broşürde A5+5.000 sonra A7 seçilince adet habersiz 1.000'e düşüyor, yanlış sipariş gidebilir; ProductDetail.jsx selectVariant). Scope'a VariantSelector.jsx eklendi."
+    pr: 6
+    note: "Kod var, kanıt yok (doğrulanmadı). 2026-12-13: Impeccable incelemesindeki F1 eklendi (broşürde A5+5.000 sonra A7 seçilince adet habersiz 1.000'e düşüyor, yanlış sipariş gidebilir; ProductDetail.jsx selectVariant). Scope'a VariantSelector.jsx eklendi. 2026-12-13 oturum: scope'a src/lib/orderMessage.js kullanıcı onayıyla eklendi (saf fonksiyonlar, yeni paket yok). Review agent: onay. Bilinenler: pasif seçenek kuralı yüzünden değişiklik notu bugün arayüzden tetiklenmiyor (yalnız birim testte); her aktif varyanta ulaşılabildiği defaultProducts testiyle sabit. normalizeWhatsAppNumber 0 ile başlayan 11 haneli numarayı 90'a çevirir (kriter dışı ek). Header/ana sayfa/footer WhatsApp linkleri boş numarada hâlâ wa.me/? üretir (kapsam dışı). Kalan: canlıda elle kontrol + ekran görüntüsü (kriter 6), boş numarada butonun gizlendiğinin elle kontrolü, A'nın ertesi gün review'u."
 
   - id: WP-11
     title: site-data.json sözleşmesini dosyaya çıkar

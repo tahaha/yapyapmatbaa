@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildOrderMessage,
+  buildOrderSummary,
   formatChangeNote,
+  formatQuantity,
+  getStartingOffer,
+  getStartingVariant,
   getSelectors,
   isOptionAvailable,
   pickVariant,
@@ -157,5 +161,63 @@ describe('gerçek ürün verisi (defaultProducts)', async () => {
       }
     }
     expect([...seen].sort()).toEqual(variants.map((x) => x.id).sort());
+  });
+});
+
+describe('getStartingOffer / getStartingVariant (F3)', () => {
+  const product = {
+    variants: [
+      { quantity: 1000, price: 900, active: true },
+      { quantity: 500, price: 700, active: true },
+      { quantity: 250, price: 100, active: false },
+    ],
+  };
+
+  it('en ucuz aktif seçeneğin adet ve fiyatını verir', () => {
+    expect(getStartingOffer(product)).toEqual({ quantity: 500, price: 700 });
+  });
+
+  it('aktif seçenek yoksa tüm seçeneklere bakar, hiç yoksa null', () => {
+    expect(getStartingOffer({ variants: [{ quantity: 250, price: 100, active: false }] })).toEqual({ quantity: 250, price: 100 });
+    expect(getStartingOffer({ variants: [] })).toBeNull();
+  });
+
+  it('adet binlik ayırıcıyla yazılır (kart: "1.000 adet 700 TL")', () => {
+    expect(formatQuantity(1000)).toBe('1.000');
+    expect(formatQuantity(250)).toBe('250');
+  });
+
+  it('detay sayfası kartta gösterilen varyantla açılır (gerçek veri)', async () => {
+    const { defaultProducts } = await import('../src/data/products.js');
+    for (const product of defaultProducts) {
+      const start = getStartingVariant(product.variants);
+      expect(getStartingOffer(product)).toEqual({ quantity: Number(start.quantity), price: Number(start.price) });
+    }
+  });
+
+  it('ucuz varyant listenin sonundaysa da onu seçer', () => {
+    const variants = [{ id: 'a', price: 900 }, { id: 'b', price: 300 }];
+    expect(getStartingVariant(variants).id).toBe('b');
+    expect(getStartingVariant([])).toBeNull();
+  });
+});
+
+describe('buildOrderSummary (F12)', () => {
+  it('ürün, model, ebat, adet, fiyat ve tasarım seçimini tek satırda verir', () => {
+    const summary = buildOrderSummary({
+      product: { name: 'Kartvizit' },
+      variant: { model: 'Oval Kesim', size: '', quantity: 1000, price: 750 },
+      designChoice: 'design-support',
+    });
+    expect(summary).toBe('Kartvizit · Oval Kesim · 1.000 adet · 750 TL · Tasarım desteği istiyorum');
+  });
+
+  it('boş alanları atlar, dosya hazırsa onu yazar', () => {
+    const summary = buildOrderSummary({
+      product: { name: 'Broşür' },
+      variant: { size: 'A5', quantity: 2000, price: 1600 },
+      designChoice: 'file-ready',
+    });
+    expect(summary).toBe('Broşür · A5 · 2.000 adet · 1.600 TL · Dosyam hazır');
   });
 });

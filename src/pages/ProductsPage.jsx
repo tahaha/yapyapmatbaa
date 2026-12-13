@@ -23,22 +23,21 @@ export default function ProductsPage() {
     : products.filter((p) => inCategory(p, categories.find((c) => c.id === selectedCategory) || { id: selectedCategory }));
 
   return (
-    <main className="min-h-screen bg-[#f6f8f7] text-[#102331]">
+    <main className="min-h-screen bg-paper text-ink">
       <SiteHeader solid />
 
       {/* Baslik */}
-      <section className="bg-[#071b2b] pb-16 pt-12 text-white sm:pb-20 sm:pt-16">
+      <section className="border-b border-rule-soft pb-12 pt-10 sm:pb-16 sm:pt-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <nav className="flex items-center gap-1.5 text-xs font-bold text-slate-400" aria-label="Breadcrumb">
-            <a href={homeHref} className="hover:text-white">Ana Sayfa</a>
-            <ChevronRight size={14} />
-            <span className="text-[#54e98f]">Ürünler</span>
+          <nav className="flex items-center gap-1.5 text-sm font-bold text-ink-muted" aria-label="Breadcrumb">
+            <a href={homeHref} className="underline-offset-4 hover:text-ink hover:underline">Ana Sayfa</a>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span className="text-ink" aria-current="page">Ürünler</span>
           </nav>
-          <p className="mt-8 text-xs font-black uppercase tracking-[.18em] text-[#54e98f]">Baskı çözümleri</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-black tracking-[-0.05em] sm:text-6xl">
+          <h1 className="mt-6 max-w-3xl text-4xl font-black tracking-[-0.03em] text-balance sm:text-6xl">
             Markanıza uygun ürünü seçin.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-pretty text-ink-muted sm:text-lg">
             Ebat, adet ve üretim seçeneklerini ürün sayfasında belirleyin; fiyatınız anında güncellensin.
           </p>
         </div>
@@ -47,16 +46,18 @@ export default function ProductsPage() {
       {/* Urunler */}
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <h2 className="sr-only">Ürün listesi</h2>
           {/* Kategori filtresi */}
           {categories.length > 0 && (
             <div className="mb-8 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
-                className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                aria-pressed={selectedCategory === 'all'}
+                className={`min-h-11 rounded-full border px-4 py-2 text-sm font-bold transition ${
                   selectedCategory === 'all'
-                    ? 'bg-[#17c964] text-[#061c13]'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-[#17c964] hover:text-[#11984b]'
+                    ? 'border-ink bg-ink text-card'
+                    : 'border-rule-control bg-card text-ink hover:border-ink'
                 }`}
               >
                 Tümü
@@ -66,10 +67,11 @@ export default function ProductsPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                  aria-pressed={selectedCategory === cat.id}
+                  className={`min-h-11 rounded-full border px-4 py-2 text-sm font-bold transition ${
                     selectedCategory === cat.id
-                      ? 'bg-[#17c964] text-[#061c13]'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:border-[#17c964] hover:text-[#11984b]'
+                      ? 'border-ink bg-ink text-card'
+                      : 'border-rule-control bg-card text-ink hover:border-ink'
                   }`}
                 >
                   {cat.name}
@@ -85,8 +87,8 @@ export default function ProductsPage() {
           </div>
 
           {filteredProducts.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-              <PackageSearch className="mx-auto text-slate-300" size={38} />
+            <div className="rounded-[18px] border border-dashed border-rule-control bg-card px-6 py-14 text-center">
+              <PackageSearch className="mx-auto text-ink-muted" size={38} aria-hidden="true" />
               <p className="mt-4 font-extrabold">
                 {selectedCategory === 'all' ? 'Aktif ürün bulunmuyor.' : 'Bu kategoride ürün bulunmuyor.'}
               </p>
@@ -94,7 +96,7 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedCategory('all')}
-                  className="mt-3 text-sm font-extrabold text-[#11984b] hover:text-[#071b2b]"
+                  className="mt-3 min-h-11 text-sm font-extrabold text-ink underline underline-offset-4"
                 >
                   Tüm ürünleri göster
                 </button>

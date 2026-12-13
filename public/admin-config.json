@@ -4,8 +4,8 @@
   "password": {
     "algorithm": "PBKDF2-SHA256",
     "iterations": 210000,
-    "salt": "4fe71d26299a03b3e9b8b47e44d85aa6",
-    "hash": "9403cae22586190512c6c2685605e1fe4be7ce5184b760f2aa6d90844b156393"
+    "salt": "595579a37898ed361f9acbfbefdd3c15",
+    "hash": "ec34ceae02a00360ed5bd275009addcbcd2eba60ed53793ebbbac1c1e760b822"
   },
-  "updatedAt": "2026-11-28T11:45:35.102Z"
+  "updatedAt": "2026-12-13T13:11:21.052Z"
 }

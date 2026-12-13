@@ -475,6 +475,7 @@ work_packages:
       - src/components/ReviewsSection.jsx
       - src/components/InstagramSection.jsx
       - src/components/FaqSection.jsx
+      - src/lib/heroProof.js
       - tests/
     outcome: Ana sayfanın ilk ekranında gerçek baskı işleri, adetli fiyat, teslim süresi ve ücretsiz tasarım bilgisi görünür.
     acceptance:
@@ -494,8 +495,8 @@ work_packages:
     explore: null
     reviewer: null
     sessions_est: 1
-    sessions_actual: null
-    status: backlog
+    sessions_actual: 1
+    status: in_review
     detail: full
     origin: new
     evidence: []

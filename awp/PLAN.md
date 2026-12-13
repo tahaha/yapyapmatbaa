@@ -16,7 +16,7 @@
 | Durum | WP'ler |
 |---|---|
 | Sürüyor | — |
-| İncelemede | WP-14 R2 denetimi (A'nın ertesi gün review'u bekleniyor) · WP-24a Tasarım temeli |
+| İncelemede | WP-14 R2 denetimi (A'nın ertesi gün review'u bekleniyor) · WP-24c Ana sayfa |
 | Hazır | WP-10 WhatsApp · WP-05 Alan adı |
 | Karar bekliyor | — |
 | Dış onay bekliyor | WP-05 (alan adı) |

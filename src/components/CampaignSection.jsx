@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Flame, Tag } from 'lucide-react';
+import { ArrowRight, Clock, Tag } from 'lucide-react';
 import { getActiveCampaigns } from '../data/campaignStore.js';
 import { formatPrice } from '../data/productStore.js';
 import { productHref } from '../routing/sitePaths.js';
@@ -17,8 +17,7 @@ export default function CampaignSection() {
     <section className="scroll-mt-8 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-10 sm:mb-14">
-          <p className="mb-3 text-xs font-black uppercase tracking-[.18em] text-[#11984b]">Kampanyalar</p>
-          <h2 className="text-3xl font-black tracking-[-0.045em] text-[#071b2b] sm:text-5xl">
+          <h2 className="text-3xl text-balance font-black tracking-[-0.03em] text-ink sm:text-5xl">
             Kaçırmak istemeyeceğiniz fırsatlar.
           </h2>
         </div>
@@ -29,39 +28,37 @@ export default function CampaignSection() {
             return (
               <article
                 key={camp.id}
-                className="group relative overflow-hidden rounded-3xl border border-[#17c964]/20 bg-gradient-to-br from-[#edf9f2] to-white shadow-[0_10px_35px_rgba(7,27,43,.05)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_45px_rgba(7,27,43,.1)]"
+                className="group relative overflow-hidden rounded-[18px] border border-rule-soft bg-card"
               >
-                {/* Badge */}
-                {camp.badgeText && (
-                  <span className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full bg-[#17c964] px-3 py-1.5 text-xs font-extrabold text-[#061c13]">
-                    <Flame size={13} /> {camp.badgeText}
-                  </span>
-                )}
-
                 <div className="p-6 sm:p-7">
+                  {/* Kampanya etiketi */}
+                  {camp.badgeText && (
+                    <p className="mb-4 text-sm font-bold text-ink">{camp.badgeText}</p>
+                  )}
+
                   {/* Baslik */}
                   <div className="flex items-start gap-3">
-                    <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#17c964]/15 text-[#11984b]">
+                    <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-paper text-ink" aria-hidden="true">
                       <Tag size={19} />
                     </span>
                     <div className="min-w-0">
-                      <h3 className="text-lg font-black tracking-[-0.03em] text-[#071b2b]">{camp.title}</h3>
-                      <p className="mt-1 text-sm leading-6 text-slate-500">{camp.description}</p>
+                      <h3 className="text-lg font-black tracking-[-0.02em] text-ink">{camp.title}</h3>
+                      <p className="mt-1 text-sm leading-6 text-ink-muted">{camp.description}</p>
                     </div>
                   </div>
 
                   {/* Fiyat */}
                   <div className="mt-6 flex items-end gap-3">
-                    <span className="text-3xl font-black tracking-[-0.04em] text-[#071b2b]">
+                    <span className="text-3xl font-black tracking-[-0.03em] tabular-nums text-proof-red">
                       {formatPrice(camp.campaignPrice)}
                     </span>
                     {camp.oldPrice > 0 && (
-                      <span className="mb-0.5 text-lg font-bold text-slate-400 line-through">
+                      <span className="mb-0.5 text-lg font-bold tabular-nums text-ink-muted line-through">
                         {formatPrice(camp.oldPrice)}
                       </span>
                     )}
                     {discount > 0 && (
-                      <span className="mb-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-extrabold text-red-500">
+                      <span className="mb-1 text-sm font-extrabold text-ink">
                         %{discount}
                       </span>
                     )}
@@ -69,8 +66,8 @@ export default function CampaignSection() {
 
                   {/* Kalan sure */}
                   {remaining && (
-                    <div className="mt-4 flex items-center gap-2 text-xs font-bold text-slate-500">
-                      <Clock size={13} className="text-[#11984b]" />
+                    <div className="mt-4 flex items-center gap-2 text-xs font-bold text-ink-muted">
+                      <Clock size={13} aria-hidden="true" />
                       <span>Son {remaining} gün</span>
                     </div>
                   )}
@@ -79,9 +76,9 @@ export default function CampaignSection() {
                   {camp.productSlug && (
                     <a
                       href={productHref(camp.productSlug)}
-                      className="mt-6 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#071b2b] px-4 py-2.5 text-sm font-extrabold text-white transition group-hover:bg-[#17c964] group-hover:text-[#061c13]"
+                      className="mt-6 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-extrabold text-card transition hover:bg-ink-muted"
                     >
-                      Detayları Gör <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                      Detayları Gör <ArrowRight size={16} aria-hidden="true" />
                     </a>
                   )}
                 </div>

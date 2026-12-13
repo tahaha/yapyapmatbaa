@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink, Camera } from 'lucide-react';
+import { ArrowRight, Camera } from 'lucide-react';
 import { useInstagram } from '../hooks/useInstagram.js';
 import { resolveImageSrc } from './ProductImage.jsx';
 
@@ -8,13 +8,10 @@ export default function InstagramSection() {
   if (posts.length === 0) return null;
 
   return (
-    <section className="bg-white py-20 sm:py-28">
+    <section className="bg-card py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="mb-3 text-xs font-black uppercase tracking-[.18em] text-[#11984b]">
-            {settings.sectionBadge}
-          </p>
-          <h2 className="text-3xl font-black tracking-[-0.045em] text-[#071b2b] sm:text-5xl">
+          <h2 className="text-3xl text-balance font-black tracking-[-0.03em] text-ink sm:text-5xl">
             {settings.sectionTitle}
           </h2>
         </div>
@@ -29,34 +26,29 @@ export default function InstagramSection() {
               <Wrapper
                 key={post.id}
                 {...wrapperProps}
-                className="group relative aspect-square overflow-hidden rounded-2xl bg-slate-100 sm:rounded-3xl"
+                className="group block"
               >
-                {post.image ? (
-                  <img
-                    src={resolveImageSrc(post.image)}
-                    alt={post.caption || 'Baskı örneği'}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="grid h-full w-full place-items-center bg-[#edf9f2] text-[#11984b]">
-                    <Camera size={36} />
-                  </div>
-                )}
-
-                {/* Hover overlay */}
-                <div className="absolute inset-0 flex flex-col items-center justify-end bg-gradient-to-t from-[#071b2b]/80 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-4">
-                  {post.caption && (
-                    <p className="mb-2 text-center text-xs font-bold text-white sm:text-sm">
-                      {post.caption}
-                    </p>
-                  )}
-                  {post.link && (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#54e98f]">
-                      <ExternalLink size={12} /> Gönderiyi aç
-                    </span>
+                <div className="aspect-square overflow-hidden rounded-xl border border-rule-soft bg-paper">
+                  {post.image ? (
+                    <img
+                      src={resolveImageSrc(post.image)}
+                      alt={post.caption ? '' : 'Baskı örneği'}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="grid h-full w-full place-items-center text-ink-muted" aria-hidden="true">
+                      <Camera size={36} />
+                    </div>
                   )}
                 </div>
+
+                {/* Açıklama her zaman görünür (telefonda hover yok) */}
+                {post.caption && (
+                  <p className={`mt-2 text-xs font-bold leading-5 text-ink sm:text-sm ${post.link ? 'group-hover:underline' : ''}`}>
+                    {post.caption}
+                  </p>
+                )}
               </Wrapper>
             );
           })}
@@ -69,11 +61,11 @@ export default function InstagramSection() {
               href={settings.profileUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex min-h-14 items-center gap-3 rounded-2xl border-2 border-[#071b2b] bg-[#071b2b] px-6 py-4 font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#0c293b]"
+              className="inline-flex min-h-14 items-center gap-3 rounded-xl bg-ink px-6 py-4 font-extrabold text-card transition hover:bg-ink-muted"
             >
-              <Camera size={22} />
+              <Camera size={22} aria-hidden="true" />
               {settings.followButtonText}
-              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
         )}

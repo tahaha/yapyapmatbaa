@@ -407,7 +407,7 @@ work_packages:
     reviewer: null
     sessions_est: 1
     sessions_actual: 1
-    status: in_review
+    status: done
     detail: full
     origin: new
     evidence: []
@@ -475,6 +475,7 @@ work_packages:
       - src/components/ReviewsSection.jsx
       - src/components/InstagramSection.jsx
       - src/components/FaqSection.jsx
+      - src/lib/heroProof.js
       - tests/
     outcome: Ana sayfanın ilk ekranında gerçek baskı işleri, adetli fiyat, teslim süresi ve ücretsiz tasarım bilgisi görünür.
     acceptance:
@@ -494,12 +495,12 @@ work_packages:
     explore: null
     reviewer: null
     sessions_est: 1
-    sessions_actual: null
-    status: backlog
+    sessions_actual: 1
+    status: in_review
     detail: full
     origin: new
     evidence: []
-    pr: null
+    pr: 10
     note: "PR hedefi design/c6. Üç WP bitince design/c6 → main tek PR (D-16). Dışarıda: F26 harita iframe'i (WP-20), F15 kargo metni / F24 hero başlığı / F25 yorum sunumu içerik kararı (admin), F13 terim açıklamaları (ürün verisi)."
 
   - id: WP-21

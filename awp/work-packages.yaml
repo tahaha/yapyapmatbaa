@@ -411,7 +411,7 @@ work_packages:
     detail: full
     origin: new
     evidence: []
-    pr: null
+    pr: 9
     note: "2026-12-13 refine: WP-24 üçe bölündü (24a/24b/24c), ~400 satır PR hedefi için. D-16: PR'lar design/c6 ara dalına merge edilir, üçü bitince tek seferde main'e. Önizleme: https://claude.ai/artifact/VKwSiDpvoacvSiohthMKWD (C6). Bu WP design/c6 dalını main'den açar. 2026-12-13: kullanıcı onayıyla WP-10 bağımlılığı 24a'dan kaldırıldı (dosya çakışması yok), 24b'ye taşındı. Review agent: ilk turda .hero-grid silinmesi admin giriş ekranını etkiliyordu, geri bırakıldı (yalnız admin için); sonra onaylanabilir. Ana sayfada header koyu hero üstünde okunmuyor (1.10:1), design/c6 dalında 24c'ye kadar kabul (D-16)."
 
   - id: WP-24b

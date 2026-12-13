@@ -76,6 +76,14 @@ decisions:
     origin: new
     blocks: [WP-11]
 
+  - id: D-16
+    question: "Yeni tasarım (WP-24a/b/c) canlıya nasıl çıksın?"
+    default: "design/c6 ara dalı"
+    status: decided
+    decision: "PR'lar design/c6 ara dalına merge edilir; üçü bitince tek PR ile main'e alınır, site tek seferde değişir"
+    origin: new
+    blocks: [WP-24a, WP-24b, WP-24c]
+
 work_packages:
 
   # ---------- Dalga 0 · Temel ----------
@@ -363,16 +371,135 @@ work_packages:
     depends_on: [WP-00]
     status: backlog
     detail: stub
+    note: "2026-12-13 Impeccable F26: footer'daki Google Haritalar iframe'i çerez izni olmadan her sayfada yükleniyor; statik görsel ya da dokununca yükleme düşünülmeli."
 
-  - id: WP-24
-    title: Müşteri tarafına yeni tasarımı (DESIGN.md, C6) uygula
+  - id: WP-24a
+    title: Tasarım temeli ve ortak kabuk (DESIGN.md, C6)
     type: build
     wave: 2
-    outcome: Ana sayfa, ürün listesi ve ürün detayı DESIGN.md'deki "Kâğıt ve mürekkep" sistemine geçer; gerçek baskı fotoğrafları ve adetli fiyat ilk ekranda, ürün sayfasında altta sabit sipariş çubuğu var, tüm yazılar 4.5:1 kontrastı geçer.
+    track: A
+    size: S
+    risk: R1
+    critical: false
     depends_on: [WP-10]
+    decisions: [D-16]
+    scope:
+      - src/index.css
+      - src/components/SiteHeader.jsx
+      - src/components/SiteFooter.jsx
+      - src/components/CookieBanner.jsx
+      - tests/
+    outcome: DESIGN.md'deki renk ve yazı değerleri kodda tek yerde tanımlı olur; header, footer ve çerez bandı "Kâğıt ve mürekkep" sistemiyle görünür.
+    acceptance:
+      - "index.css'teki renk değişkenleri DESIGN.md frontmatter'ındaki hex değerleriyle birebir aynı (iki dosyayı karşılaştıran test)."
+      - "font-black 800 ağırlığında render olur; en sıkı harf aralığı -0.035em (F23)."
+      - "Header ve footer'da glow gölgesi ve ızgara arka plan yok; impeccable detect 390x844 ve 1440x900'de header/footer için low-contrast ve dark-glow bulgusu 0 (F10)."
+      - "380px altında header'daki WhatsApp linkinin erişilebilir adı var (F19)."
+      - "Admin paneli (index.css'i paylaşıyor) görsel olarak değişmez; /admin/ build'i ve admin testleri geçer."
+    context:
+      - DESIGN.md
+      - PRODUCT.md
+    shared_acceptance_with: []
+    gate: null
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: null
+    sessions_est: 1
+    sessions_actual: null
     status: backlog
-    detail: stub
-    note: "2026-12-13: kullanıcı kararıyla WP-12 bağımlılığı kaldırıldı, renkler yayın akışından önce gelecek (WP-10 bağımlılığı kalır: aynı dosya ProductDetail.jsx). 2026-12-13 Impeccable incelemesi (26/40) ve C6 yön seçiminden doğdu. Önizleme: https://claude.ai/artifact/VKwSiDpvoacvSiohthMKWD. Kaynak: DESIGN.md, PRODUCT.md. İncelemeden kapsanacak bulgular: F2, F3, F4, F5, F6, F7, F8, F10, F11, F16, F18, F19, F23. ~400 satır PR hedefi için muhtemelen ikiye bölünür (ana sayfa / ürün sayfaları); refine'da karar verilir. Hero metni değişikliği kullanıcı onayı ister."
+    detail: full
+    origin: new
+    evidence: []
+    pr: null
+    note: "2026-12-13 refine: WP-24 üçe bölündü (24a/24b/24c), ~400 satır PR hedefi için. D-16: PR'lar design/c6 ara dalına merge edilir, üçü bitince tek seferde main'e. Önizleme: https://claude.ai/artifact/VKwSiDpvoacvSiohthMKWD (C6). Bu WP design/c6 dalını main'den açar."
+
+  - id: WP-24b
+    title: Ürün sayfalarına yeni tasarımı uygula
+    type: build
+    wave: 2
+    track: A
+    size: S
+    risk: R1
+    critical: false
+    depends_on: [WP-24a]
+    decisions: [D-16]
+    scope:
+      - src/components/ProductCard.jsx
+      - src/components/ProductImage.jsx
+      - src/pages/ProductsPage.jsx
+      - src/pages/ProductDetailPage.jsx
+      - src/components/ProductDetail.jsx
+      - src/components/VariantSelector.jsx
+      - src/lib/orderMessage.js
+      - tests/
+    outcome: Telefondan gelen müşteri fiyatı adediyle görür, baskı fotoğraflarını karartmasız görür ve altta sabit çubuktan sipariş verir.
+    acceptance:
+      - "Ürün kartında ve fiyat kutusunda fiyat adetle yazılır (\"1.000 adet 700 TL\") (F3, birim test)."
+      - "Telefon genişliğinde ürün detayında fiyat, adet ve \"WhatsApp'tan Sipariş Ver\" içeren altta sabit sipariş çubuğu var (F2, F7)."
+      - "Sipariş butonunun üstünde gönderilecek mesajın özeti görünür (F12)."
+      - "Fotoğraflarda karartma/opaklık yok, kartta ürün adı tekrarlanmaz, görselsiz üründe müşteriye 'Görsel Eklenmedi' yazmaz, alt metin tekrarlanmaz (F4, F5, F17, F28)."
+      - "Kategori chip'leri en az 44px (F18); /urunler/ ve /urunler/kartvizit/ için impeccable detect 390x844'te low-contrast bulgusu 0."
+    context:
+      - DESIGN.md
+      - src/lib/orderMessage.js
+    shared_acceptance_with: []
+    gate: null
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: null
+    sessions_est: 1
+    sessions_actual: null
+    status: backlog
+    detail: full
+    origin: new
+    evidence: []
+    pr: null
+    note: "PR hedefi design/c6. Renk ve bileşen kuralları DESIGN.md'den; mesaj/seçim mantığı WP-10'daki orderMessage.js'te kalır."
+
+  - id: WP-24c
+    title: Ana sayfaya yeni tasarımı uygula
+    type: build
+    wave: 2
+    track: A
+    size: S
+    risk: R1
+    critical: false
+    depends_on: [WP-24a]
+    decisions: [D-16]
+    scope:
+      - src/App.jsx
+      - src/components/FeaturedSection.jsx
+      - src/components/CampaignSection.jsx
+      - src/components/ReviewsSection.jsx
+      - src/components/InstagramSection.jsx
+      - src/components/FaqSection.jsx
+      - tests/
+    outcome: Ana sayfanın ilk ekranında gerçek baskı işleri, adetli fiyat, teslim süresi ve ücretsiz tasarım bilgisi görünür.
+    acceptance:
+      - "Hero'da gerçek ürün fotoğrafları var; fiyat/adet/teslim satırı ürün verisinden hesaplanır, uydurma değer yok (F8, birim test)."
+      - "Hero vurgusu koda sabit 'Akılda Kalıcı' metnine bağlı değil; admin başlığı değiştirince bozulmaz (F27, birim test)."
+      - "Başlık üstü etiket, hap rozet, glow ve ızgara arka plan yok: impeccable detect 390x844 ve 1440x900'de kicker-above-heading, hero-eyebrow-chip, dark-glow bulguları 0."
+      - "Instagram açıklamaları telefonda hover olmadan görünür (F16); öne çıkan ürünler tüm ürünler listesinde tekrar görünmez (F9)."
+      - "WhatsApp butonlarında yalnız iki etiket: 'WhatsApp'tan Yaz' ve 'WhatsApp'tan Sipariş Ver' (F6)."
+    context:
+      - DESIGN.md
+      - PRODUCT.md
+    shared_acceptance_with: []
+    gate: null
+    fallback: null
+    tune: null
+    explore: null
+    reviewer: null
+    sessions_est: 1
+    sessions_actual: null
+    status: backlog
+    detail: full
+    origin: new
+    evidence: []
+    pr: null
+    note: "PR hedefi design/c6. Üç WP bitince design/c6 → main tek PR (D-16). Dışarıda: F26 harita iframe'i (WP-20), F15 kargo metni / F24 hero başlığı / F25 yorum sunumu içerik kararı (admin), F13 terim açıklamaları (ürün verisi)."
 
   - id: WP-21
     title: Admin şifre değiştirme akışını doğrula

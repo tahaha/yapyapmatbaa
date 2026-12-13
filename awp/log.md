@@ -6,6 +6,7 @@
 ## explore
 
 ## refine
+2026-12-13 · Refine · WP-24 (taslak) üçe bölündü ve detaylandı: WP-24a tasarım temeli + ortak kabuk, WP-24b ürün sayfaları, WP-24c ana sayfa (her biri S, R1). Neden: ~16 dosya, ~400 satır PR hedefi. D-16 verildi: design/c6 ara dalı, tek seferde yayın. Dışarıda: F26 → WP-20 notu; F13, F15, F24, F25 içerik kararı.
 2026-12-04 · WP-14 · in_review · 1 oturum. Token yoksa GitHub'a istek yok, çıkış token'ı siliyor, token adımları D-02'ye göre; 12 test. Review agent: onay. Kabul edilen risk: token çıkışsız kapanan sekmede localStorage'da kalır.
 2026-12-04 · WP-11 · done. A review'u 2026-12-03 tamam, PR #2 main'e birleştirildi (4b3fb87). WP-12'nin önünde artık sadece WP-14 var.
 2026-12-01 · WP-11 · in_review · 1 oturum. Şema + 5 test, ajv eklendi. Reviewer agent: onay; telefon/WhatsApp pattern'leri gevşetildi. Açık not: slugify harf/rakamsız addan boş slug üretiyor (şema reddeder), ileride admin doğrulaması.

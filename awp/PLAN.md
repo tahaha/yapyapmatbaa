@@ -71,7 +71,7 @@ Kodda zaten verilmiş kararlar (D-10…D-14): backend yok / GitHub Pages · veri
 | WP-21 | Şifre değiştirmeyi doğrula | build | 2 | Yeni şifre yayından sonra her cihazda geçerli | WP-14 |
 | WP-22 | Admin içerik yönetimi testleri | build | 2 | Admin düzenlemeleri testlerle sabit | WP-12 |
 | WP-23 | AdminApp.jsx bölme keşfi | explore | 2 | Bölünüp bölünmeyeceğine karar | WP-22 |
-| WP-24 | Yeni tasarımı (DESIGN.md, C6) uygula | build | 2 | Müşteri sayfaları "Kâğıt ve mürekkep" sistemine geçer, kontrast sorunları kapanır | WP-10, WP-12 |
+| WP-24 | Yeni tasarımı (DESIGN.md, C6) uygula | build | 2 | Müşteri sayfaları "Kâğıt ve mürekkep" sistemine geçer, kontrast sorunları kapanır | WP-10 |
 | WP-40 | Kendi alan adına geçiş | build | 4 | Site kendi alan adında HTTPS ile açılır | WP-05, WP-12 |
 | WP-41 | Canlı yayın kontrolü | build | 4 | Kendi alan adında uçtan uca kontrol | WP-10, WP-12, WP-20, WP-40 |
 
@@ -102,7 +102,6 @@ flowchart LR
   WP00 --> WP20 --> WP41
   WP12 --> WP22 --> WP23
   WP10 --> WP24
-  WP12 --> WP24
   WP12 --> WP41
   WP05 --> WP40
   classDef stub stroke-dasharray: 4 3

@@ -456,7 +456,7 @@ work_packages:
     detail: full
     origin: new
     evidence: []
-    pr: null
+    pr: 11
     note: "PR hedefi design/c6. Renk ve bileşen kuralları DESIGN.md'den; mesaj/seçim mantığı WP-10'daki orderMessage.js'te kalır."
 
   - id: WP-24c

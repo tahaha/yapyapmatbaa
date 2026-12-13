@@ -71,6 +71,7 @@ Kodda zaten verilmiş kararlar (D-10…D-14): backend yok / GitHub Pages · veri
 | WP-21 | Şifre değiştirmeyi doğrula | build | 2 | Yeni şifre yayından sonra her cihazda geçerli | WP-14 |
 | WP-22 | Admin içerik yönetimi testleri | build | 2 | Admin düzenlemeleri testlerle sabit | WP-12 |
 | WP-23 | AdminApp.jsx bölme keşfi | explore | 2 | Bölünüp bölünmeyeceğine karar | WP-22 |
+| WP-24 | Yeni tasarımı (DESIGN.md, C6) uygula | build | 2 | Müşteri sayfaları "Kâğıt ve mürekkep" sistemine geçer, kontrast sorunları kapanır | WP-10, WP-12 |
 | WP-40 | Kendi alan adına geçiş | build | 4 | Site kendi alan adında HTTPS ile açılır | WP-05, WP-12 |
 | WP-41 | Canlı yayın kontrolü | build | 4 | Kendi alan adında uçtan uca kontrol | WP-10, WP-12, WP-20, WP-40 |
 
@@ -90,6 +91,7 @@ flowchart LR
   WP21[WP-21 Şifre değiştirme]:::stub
   WP22[WP-22 Admin testleri]:::stub
   WP23[WP-23 AdminApp keşfi]:::stub
+  WP24[WP-24 Yeni tasarım C6]:::stub
   WP40[WP-40 Alan adına geçiş]:::stub
   WP41[WP-41 Canlı kontrol]:::stub
   WP00 ==> WP11 ==> WP12 ==> WP40 ==> WP41
@@ -99,6 +101,8 @@ flowchart LR
   WP14 --> WP21
   WP00 --> WP20 --> WP41
   WP12 --> WP22 --> WP23
+  WP10 --> WP24
+  WP12 --> WP24
   WP12 --> WP41
   WP05 --> WP40
   classDef stub stroke-dasharray: 4 3
@@ -108,7 +112,7 @@ flowchart LR
 
 | Kontrol | Sonuç | Not |
 |---|---|---|
-| K1 Bağımlılıklar tutarlı | geçti | 14 WP, tüm id'ler var, döngü yok |
+| K1 Bağımlılıklar tutarlı | geçti | 15 WP, tüm id'ler var, döngü yok |
 | K2 Önce iskelet | geçti | WP-00 İskelet onarımı, Dalga 0, bağımlılığı yok |
 | K3 Yazım kalitesi | geçti | WP-10 ve WP-12'de birer elle kontrol maddesi var (canlı WhatsApp, canlı yayın) |
 | K4 Boyut | geçti | L yok |

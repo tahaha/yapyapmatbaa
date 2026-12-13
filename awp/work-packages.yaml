@@ -201,12 +201,15 @@ work_packages:
     scope:
       - src/config/contact.js
       - src/components/ProductDetail.jsx
+      - src/components/VariantSelector.jsx
       - tests/
-    outcome: Ziyaretçi ürün detayındaki butondan doğru numaraya, ürün adı ve seçilen varyantı içeren bir WhatsApp mesajı başlatır.
+    outcome: Ziyaretçi ürün detayındaki butondan doğru numaraya, ürün adı ve gerçekten seçtiği varyantı içeren bir WhatsApp mesajı başlatır; seçimi habersiz değişmez.
     acceptance:
       - "createWhatsAppUrl, numaradaki boşluk/işaretleri temizler ve https://wa.me/<rakamlar>?text=... üretir (birim test)."
       - "Ürün detayındaki mesaj ürün adını ve seçilen varyantı içerir (birim test)."
       - "Numara boşsa buton gizlenir ya da uyarı verir; boş wa.me linki üretilmez."
+      - "Mevcut diğer seçimlerle eşleşen varyantı olmayan seçenek pasif ya da işaretli görünür ve seçilemez (birim test; örnek: broşür A7 seçiliyken 5.000 adet)."
+      - "Bir seçim başka bir alanı otomatik değiştirirse ekranda görünür not çıkar (ör. 'Adet 1.000 olarak güncellendi'); sessiz geri düşme olmaz (birim test)."
       - "Canlıda bir üründen butona basınca WhatsApp doğru numarayla açılır (elle, ekran görüntüsü PR'da)."
     context:
       - src/config/contact.js
@@ -223,7 +226,7 @@ work_packages:
     origin: existing
     evidence: []
     pr: null
-    note: "Kod var, kanıt yok (doğrulanmadı)."
+    note: "Kod var, kanıt yok (doğrulanmadı). 2026-12-13: Impeccable incelemesindeki F1 eklendi (broşürde A5+5.000 sonra A7 seçilince adet habersiz 1.000'e düşüyor, yanlış sipariş gidebilir; ProductDetail.jsx selectVariant). Scope'a VariantSelector.jsx eklendi."
 
   - id: WP-11
     title: site-data.json sözleşmesini dosyaya çıkar
@@ -360,6 +363,16 @@ work_packages:
     depends_on: [WP-00]
     status: backlog
     detail: stub
+
+  - id: WP-24
+    title: Müşteri tarafına yeni tasarımı (DESIGN.md, C6) uygula
+    type: build
+    wave: 2
+    outcome: Ana sayfa, ürün listesi ve ürün detayı DESIGN.md'deki "Kâğıt ve mürekkep" sistemine geçer; gerçek baskı fotoğrafları ve adetli fiyat ilk ekranda, ürün sayfasında altta sabit sipariş çubuğu var, tüm yazılar 4.5:1 kontrastı geçer.
+    depends_on: [WP-10, WP-12]
+    status: backlog
+    detail: stub
+    note: "2026-12-13 Impeccable incelemesi (26/40) ve C6 yön seçiminden doğdu. Önizleme: https://claude.ai/artifact/VKwSiDpvoacvSiohthMKWD. Kaynak: DESIGN.md, PRODUCT.md. İncelemeden kapsanacak bulgular: F2, F3, F4, F5, F6, F7, F8, F10, F11, F16, F18, F19, F23. ~400 satır PR hedefi için muhtemelen ikiye bölünür (ana sayfa / ürün sayfaları); refine'da karar verilir. Hero metni değişikliği kullanıcı onayı ister."
 
   - id: WP-21
     title: Admin şifre değiştirme akışını doğrula

@@ -407,7 +407,7 @@ work_packages:
     reviewer: null
     sessions_est: 1
     sessions_actual: 1
-    status: in_review
+    status: done
     detail: full
     origin: new
     evidence: []

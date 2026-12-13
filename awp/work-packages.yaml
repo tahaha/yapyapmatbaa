@@ -381,7 +381,7 @@ work_packages:
     size: S
     risk: R1
     critical: false
-    depends_on: [WP-10]
+    depends_on: []
     decisions: [D-16]
     scope:
       - src/index.css
@@ -392,7 +392,7 @@ work_packages:
     outcome: DESIGN.md'deki renk ve yazı değerleri kodda tek yerde tanımlı olur; header, footer ve çerez bandı "Kâğıt ve mürekkep" sistemiyle görünür.
     acceptance:
       - "index.css'teki renk değişkenleri DESIGN.md frontmatter'ındaki hex değerleriyle birebir aynı (iki dosyayı karşılaştıran test)."
-      - "font-black 800 ağırlığında render olur; en sıkı harf aralığı -0.035em (F23)."
+      - "font-black 800 ağırlığında render olur (F23); bu WP'nin dosyalarında harf aralığı -0.035em'den sıkı değil (diğer dosyalar 24b/24c'de)."
       - "Header ve footer'da glow gölgesi ve ızgara arka plan yok; impeccable detect 390x844 ve 1440x900'de header/footer için low-contrast ve dark-glow bulgusu 0 (F10)."
       - "380px altında header'daki WhatsApp linkinin erişilebilir adı var (F19)."
       - "Admin paneli (index.css'i paylaşıyor) görsel olarak değişmez; /admin/ build'i ve admin testleri geçer."
@@ -406,13 +406,13 @@ work_packages:
     explore: null
     reviewer: null
     sessions_est: 1
-    sessions_actual: null
-    status: backlog
+    sessions_actual: 1
+    status: in_review
     detail: full
     origin: new
     evidence: []
     pr: null
-    note: "2026-12-13 refine: WP-24 üçe bölündü (24a/24b/24c), ~400 satır PR hedefi için. D-16: PR'lar design/c6 ara dalına merge edilir, üçü bitince tek seferde main'e. Önizleme: https://claude.ai/artifact/VKwSiDpvoacvSiohthMKWD (C6). Bu WP design/c6 dalını main'den açar."
+    note: "2026-12-13 refine: WP-24 üçe bölündü (24a/24b/24c), ~400 satır PR hedefi için. D-16: PR'lar design/c6 ara dalına merge edilir, üçü bitince tek seferde main'e. Önizleme: https://claude.ai/artifact/VKwSiDpvoacvSiohthMKWD (C6). Bu WP design/c6 dalını main'den açar. 2026-12-13: kullanıcı onayıyla WP-10 bağımlılığı 24a'dan kaldırıldı (dosya çakışması yok), 24b'ye taşındı. Review agent: ilk turda .hero-grid silinmesi admin giriş ekranını etkiliyordu, geri bırakıldı (yalnız admin için); sonra onaylanabilir. Ana sayfada header koyu hero üstünde okunmuyor (1.10:1), design/c6 dalında 24c'ye kadar kabul (D-16)."
 
   - id: WP-24b
     title: Ürün sayfalarına yeni tasarımı uygula
@@ -422,7 +422,7 @@ work_packages:
     size: S
     risk: R1
     critical: false
-    depends_on: [WP-24a]
+    depends_on: [WP-24a, WP-10]
     decisions: [D-16]
     scope:
       - src/components/ProductCard.jsx
@@ -483,6 +483,7 @@ work_packages:
       - "Başlık üstü etiket, hap rozet, glow ve ızgara arka plan yok: impeccable detect 390x844 ve 1440x900'de kicker-above-heading, hero-eyebrow-chip, dark-glow bulguları 0."
       - "Instagram açıklamaları telefonda hover olmadan görünür (F16); öne çıkan ürünler tüm ürünler listesinde tekrar görünmez (F9)."
       - "WhatsApp butonlarında yalnız iki etiket: 'WhatsApp'tan Yaz' ve 'WhatsApp'tan Sipariş Ver' (F6)."
+      - "Ana sayfada header (logo, menü, WhatsApp) hero üstünde okunur: en az 4.5:1 kontrast, gözle ve hesapla doğrulanır (24a'dan kalan; detect üst üste binen zemini ölçmüyor)."
     context:
       - DESIGN.md
       - PRODUCT.md

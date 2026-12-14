@@ -3,8 +3,22 @@ import { useEffect, useState } from 'react';
 import { createWhatsAppUrl } from '../config/contact.js';
 import { homeHref, productsHref } from '../routing/sitePaths.js';
 
-export function Logo({ dark = true }) {
-  return <a href={homeHref} className="group flex items-center gap-2.5" aria-label="YapyapMatbaa ana sayfa"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#17c964] text-[#071b2b] shadow-[0_7px_20px_rgba(23,201,100,.24)] transition-transform group-hover:-rotate-3"><Printer size={21} strokeWidth={2.4} /></span><span className={`text-[17px] font-extrabold tracking-[-0.04em] ${dark ? 'text-white' : 'text-[#071b2b]'}`}>yapyap<span className="text-[#17c964]">matbaa</span></span></a>;
+/** onInk: koyu (mürekkep) zemin üstünde mi? Footer'da true, header'da false. */
+export function Logo({ onInk = false }) {
+  return (
+    <a href={homeHref} className="group flex items-center gap-2.5" aria-label="YapyapMatbaa ana sayfa">
+      <span
+        className={`grid h-10 w-10 place-items-center rounded-lg transition-transform group-hover:-rotate-3 ${
+          onInk ? 'bg-paper text-ink' : 'bg-ink text-paper'
+        }`}
+      >
+        <Printer size={21} strokeWidth={2.4} />
+      </span>
+      <span className={`text-[17px] font-extrabold tracking-[-0.03em] ${onInk ? 'text-paper' : 'text-ink'}`}>
+        yapyapmatbaa
+      </span>
+    </a>
+  );
 }
 
 const menuLinks = [
@@ -25,17 +39,24 @@ export default function SiteHeader({ solid = false }) {
   }, [menuOpen]);
 
   return (
-    <header className={`${solid ? 'relative bg-[#071b2b]' : 'absolute'} inset-x-0 top-0 z-30`}>
+    <header className={`${solid ? 'relative border-b border-rule-soft bg-paper' : 'absolute'} inset-x-0 top-0 z-30 text-ink`}>
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8">
         <Logo />
-        <nav className="hidden items-center gap-8 text-sm font-semibold text-white/70 md:flex" aria-label="Ana menü">
+        <nav className="hidden items-center gap-8 text-sm font-semibold text-ink-muted md:flex" aria-label="Ana menü">
           {menuLinks.map((link) => (
-            <a key={link.label} className="transition-colors hover:text-white" href={link.href}>{link.label}</a>
+            <a key={link.label} className="transition-colors hover:text-ink" href={link.href}>{link.label}</a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={createWhatsAppUrl()} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white backdrop-blur transition hover:bg-white/15 sm:px-4 sm:text-sm">
-            <MessageCircle size={17} /> <span className="hidden min-[380px]:inline">WhatsApp</span>
+          <a
+            href={createWhatsAppUrl()}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp'tan yaz"
+            className="flex min-h-11 items-center gap-2 rounded-xl border border-rule-control bg-card px-3.5 text-xs font-bold text-ink transition hover:bg-paper sm:px-4 sm:text-sm"
+          >
+            <MessageCircle size={17} className="text-whatsapp-icon" aria-hidden="true" />{' '}
+            <span className="hidden min-[380px]:inline">WhatsApp</span>
           </a>
           <button
             type="button"
@@ -43,7 +64,7 @@ export default function SiteHeader({ solid = false }) {
             aria-expanded={menuOpen}
             aria-controls="mobil-menu"
             aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur transition hover:bg-white/15 md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-rule-control bg-card text-ink transition hover:bg-paper md:hidden"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -51,13 +72,13 @@ export default function SiteHeader({ solid = false }) {
       </div>
 
       {menuOpen && (
-        <nav id="mobil-menu" className="mx-5 rounded-2xl border border-white/10 bg-[#0c293b] p-2 shadow-2xl md:hidden" aria-label="Mobil menü">
+        <nav id="mobil-menu" className="mx-5 rounded-xl border border-rule-soft bg-card p-2 md:hidden" aria-label="Mobil menü">
           {menuLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="block rounded-xl px-4 py-3.5 text-base font-bold text-white transition hover:bg-white/10"
+              className="block rounded-lg px-4 py-3.5 text-base font-bold text-ink transition hover:bg-paper"
             >
               {link.label}
             </a>

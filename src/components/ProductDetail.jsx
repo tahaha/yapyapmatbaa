@@ -1,11 +1,14 @@
-import { Check, Clock, FileCheck2, MessageCircle, Palette, Truck } from 'lucide-react';
+import { Check, FileCheck2, MessageCircle, Palette, Truck } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { createWhatsAppUrl, hasWhatsAppNumber } from '../config/contact.js';
 import { formatPrice } from '../data/productStore.js';
 import {
   buildOrderMessage,
+  buildOrderSummary,
   formatChangeNote,
+  formatQuantity,
   getSelectors,
+  getStartingVariant,
   isOptionAvailable,
   pickVariant,
 } from '../lib/orderMessage.js';
@@ -20,7 +23,8 @@ export default function ProductDetail({ product }) {
   );
   const displayVariants = activeVariants.length ? activeVariants : product.variants;
 
-  const [variant, setVariant] = useState(displayVariants[0]);
+  // Kartta gösterilen en ucuz seçenekle aç: müşteri tıklayınca aynı fiyatı görür.
+  const [variant, setVariant] = useState(() => getStartingVariant(displayVariants));
   const [designChoice, setDesignChoice] = useState('design-support');
   const [activeImage, setActiveImage] = useState(0);
   const [changeNote, setChangeNote] = useState('');
@@ -46,13 +50,15 @@ export default function ProductDetail({ product }) {
   };
 
   const messageLines = buildOrderMessage({ product, variant, designChoice });
+  const summary = buildOrderSummary({ product, variant, designChoice });
+  const orderUrl = createWhatsAppUrl(messageLines);
   const canOrder = hasWhatsAppNumber();
 
   const specs = [
     ['Baskı', variant.printing],
     ['Kağıt', variant.paper],
     ['Ebat', variant.size],
-    ['Adet', new Intl.NumberFormat('tr-TR').format(variant.quantity)],
+    ['Adet', formatQuantity(variant.quantity)],
     ['Yüzey', variant.finish],
     ['Kesim', variant.cut],
   ].filter(([, value]) => value);
@@ -70,8 +76,8 @@ export default function ProductDetail({ product }) {
                 onClick={() => setActiveImage(i)}
                 aria-label={`${i + 1}. fotoğrafı göster`}
                 aria-current={img === currentImage}
-                className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-[#e8efeb] transition sm:h-20 sm:w-20 ${
-                  img === currentImage ? 'border-[#17c964]' : 'border-transparent opacity-70 hover:opacity-100'
+                className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-paper transition sm:h-20 sm:w-20 ${
+                  img === currentImage ? 'border-ink' : 'border-rule-soft hover:border-rule-control'
                 }`}
               >
                 <img src={resolveImageSrc(img)} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -79,23 +85,24 @@ export default function ProductDetail({ product }) {
             ))}
           </div>
         )}
-        <div className="mt-5 hidden grid-cols-3 gap-3 sm:grid">
-          {product.features?.map((feature) => (
-            <div
-              key={feature}
-              className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-xs font-bold text-slate-600"
-            >
-              <Check size={15} className="shrink-0 text-[#17c964]" />
-              {feature}
-            </div>
-          ))}
-        </div>
+        {product.features?.length > 0 && (
+          <ul className="mt-5 hidden gap-x-6 gap-y-2 sm:flex sm:flex-wrap">
+            {product.features.map((feature) => (
+              <li key={feature} className="flex items-center gap-2 text-sm font-bold text-ink">
+                <Check size={16} className="shrink-0" aria-hidden="true" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="min-w-0">
-        <p className="text-xs font-black uppercase tracking-[.18em] text-[#11984b]">{product.category}</p>
-        <h1 className="mt-2 text-4xl font-black tracking-[-0.05em] text-[#071b2b] sm:text-5xl">{product.name}</h1>
-        <p className="mt-4 leading-7 text-slate-500">{product.description}</p>
+        {product.category && product.category !== product.name && (
+          <p className="mb-1 text-sm font-bold text-ink-muted">{product.category}</p>
+        )}
+        <h1 className="text-4xl font-black tracking-[-0.03em] text-balance text-ink sm:text-5xl">{product.name}</h1>
+        <p className="mt-4 leading-7 text-pretty text-ink-muted">{product.description}</p>
 
         <div className="mt-7 space-y-5">
           {selectors.map((selector) => (
@@ -118,51 +125,43 @@ export default function ProductDetail({ product }) {
           ))}
         </div>
 
-        <div className="mt-7 rounded-3xl bg-[#071b2b] p-5 text-white sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Seçiminize göre fiyat</p>
-          <p className="mt-1 text-4xl font-black tracking-[-0.05em] text-[#54e98f]" aria-live="polite">
-            {formatPrice(variant.price)}
+        <div className="mt-7 rounded-[18px] border border-rule-soft bg-card p-5 sm:p-6">
+          <p className="text-sm font-bold text-ink-muted">Seçiminize göre fiyat</p>
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-3 text-ink" aria-live="polite">
+            <span className="text-base font-bold">{formatQuantity(variant.quantity)} adet</span>
+            <span className="text-4xl font-black tracking-[-0.02em] tabular-nums text-proof-red">{formatPrice(variant.price)}</span>
           </p>
-          <p className={`text-sm font-bold text-[#ffd479] ${changeNote ? 'mt-2' : ''}`} role="status">
+          <p className={`text-sm font-bold text-ink ${changeNote ? 'mt-2' : ''}`} role="status">
             {changeNote}
           </p>
-          <p className="mt-2 text-xs leading-5 text-slate-400">Kargo ücreti teslimat iline göre ayrıca hesaplanır.</p>
+          {product.deliveryTime && (
+            <p className="mt-3 flex items-center gap-2 text-sm font-bold text-ink">
+              <Truck size={17} aria-hidden="true" /> Tahmini teslim: {product.deliveryTime}
+            </p>
+          )}
+          <p className="mt-2 text-xs leading-5 text-ink-muted">Kargo ücreti teslimat iline göre ayrıca hesaplanır.</p>
         </div>
 
-        {/* Tahmini teslim suresi */}
-        {product.deliveryTime && (
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#17c964]/20 bg-[#edf9f2] p-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#17c964]/15 text-[#11984b]">
-              <Truck size={19} />
-            </span>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#11984b]">Tahmini Teslim</p>
-              <p className="mt-0.5 text-sm font-extrabold text-[#071b2b]">{product.deliveryTime}</p>
-            </div>
-          </div>
-        )}
-
-        <div className="mt-6 grid grid-cols-2 gap-3">
+        <dl className="mt-6 grid grid-cols-2 gap-x-4 border-t border-rule-soft">
           {specs.map(([label, value]) => (
-            <div key={label} className="rounded-2xl border border-slate-200 bg-white p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">{label}</p>
-              <p className="mt-1.5 text-sm font-extrabold leading-5 text-[#102331]">{value}</p>
+            <div key={label} className="border-b border-rule-soft py-3">
+              <dt className="text-xs font-bold text-ink-muted">{label}</dt>
+              <dd className="mt-1 text-sm font-extrabold leading-5 text-ink">{value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
 
-      <section className="rounded-[2rem] border border-[#17c964]/25 bg-[#edf9f2] p-5 sm:p-8 lg:col-span-2">
+      <section className="rounded-[18px] border border-rule-soft bg-card p-5 sm:p-8 lg:col-span-2" aria-labelledby="siparis-baslik">
         <div className="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#17c964] text-[#071b2b]">
-              <Palette size={23} />
-            </span>
-            <h2 className="mt-5 text-2xl font-black tracking-[-0.035em] text-[#071b2b]">Ücretsiz Tasarım Desteği</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
+            <h2 id="siparis-baslik" className="flex items-center gap-3 text-2xl font-black tracking-[-0.02em] text-ink">
+              <Palette size={24} aria-hidden="true" /> Ücretsiz Tasarım Desteği
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-ink-muted">
               Tasarımınız hazır değil mi? Siparişinizle birlikte ücretsiz tasarım desteği alın.
             </p>
-            <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row" role="group" aria-label="Tasarım dosyası">
               {[
                 ['file-ready', 'Dosyam Hazır', FileCheck2],
                 ['design-support', 'Tasarım Desteği İstiyorum', Palette],
@@ -171,34 +170,62 @@ export default function ProductDetail({ product }) {
                   key={value}
                   type="button"
                   onClick={() => setDesignChoice(value)}
+                  aria-pressed={designChoice === value}
                   className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-extrabold transition ${
                     designChoice === value
-                      ? 'border-[#17c964] bg-white text-[#087a3a] shadow-sm'
-                      : 'border-transparent bg-[#dfece5] text-slate-600 hover:bg-white'
+                      ? 'border-ink bg-ink text-card'
+                      : 'border-rule-control bg-card text-ink hover:border-ink'
                   }`}
                 >
-                  <Icon size={18} />
+                  <Icon size={18} aria-hidden="true" />
                   {label}
                 </button>
               ))}
             </div>
           </div>
           {canOrder ? (
-            <a
-              href={createWhatsAppUrl(messageLines)}
-              target="_blank"
-              rel="noreferrer"
-              className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#17c964] px-6 py-4 font-extrabold text-[#061c13] shadow-[0_12px_28px_rgba(23,201,100,.25)] transition hover:-translate-y-1 hover:bg-[#21d970] lg:w-auto"
-            >
-              <MessageCircle size={21} /> WhatsApp'tan Sipariş Ver
-            </a>
+            <div className="lg:max-w-sm">
+              <p className="mb-2 text-sm leading-6 text-ink-muted">
+                <span className="font-bold text-ink">WhatsApp'a gidecek:</span> {summary}
+              </p>
+              <a
+                href={orderUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-ink px-6 py-4 font-extrabold text-card transition hover:bg-ink-muted"
+              >
+                <MessageCircle size={21} className="text-whatsapp-icon-on-ink" aria-hidden="true" /> WhatsApp'tan Sipariş Ver
+              </a>
+            </div>
           ) : (
-            <p className="rounded-2xl border border-slate-300 bg-white px-5 py-4 text-sm font-bold text-slate-700 lg:max-w-xs">
+            <p className="rounded-xl border border-rule-control bg-paper px-5 py-4 text-sm font-bold text-ink lg:max-w-xs">
               WhatsApp siparişi şu an kapalı. Lütfen daha sonra tekrar deneyin.
             </p>
           )}
         </div>
       </section>
+
+      {/* Telefonda altta sabit sipariş çubuğu */}
+      {canOrder && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-paper/15 bg-ink px-4 py-3 text-card lg:hidden">
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+            <p className="min-w-0 flex-1 leading-tight">
+              <span className="block truncate text-xs font-bold text-paper/80">
+                {[variant.model, variant.size, `${formatQuantity(variant.quantity)} adet`].filter(Boolean).join(' · ')}
+              </span>
+              <span className="whitespace-nowrap text-base font-black tabular-nums min-[360px]:text-xl">{formatPrice(variant.price)}</span>
+            </p>
+            <a
+              href={orderUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-card px-3 text-[13px] font-extrabold text-ink min-[360px]:px-4 min-[360px]:text-sm"
+            >
+              <MessageCircle size={19} className="hidden text-whatsapp-icon min-[360px]:block" aria-hidden="true" /> WhatsApp'tan Sipariş Ver
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

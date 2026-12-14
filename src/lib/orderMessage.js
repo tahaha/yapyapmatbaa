@@ -10,7 +10,7 @@ const selectorFields = [
   ['cut', 'Kesim'],
 ];
 
-const formatQuantity = (value) => new Intl.NumberFormat('tr-TR').format(value);
+export const formatQuantity = (value) => new Intl.NumberFormat('tr-TR').format(value);
 
 export const uniqueValues = (variants, field) =>
   [...new Set(variants.map((v) => v[field]).filter((v) => v !== undefined && v !== ''))];
@@ -81,4 +81,33 @@ export function buildOrderMessage({ product, variant, designChoice }) {
   ]
     .filter(Boolean)
     .join('\n');
+}
+
+/** En ucuz aktif varyant (aktif yoksa tümü arasından). Kart bunu gösterir, detay bununla açılır. */
+export function getStartingVariant(variants) {
+  const all = variants || [];
+  const active = all.filter((v) => v.active !== false);
+  const source = active.length ? active : all;
+  if (!source.length) return null;
+  return source.reduce((a, b) => (Number(b.price) < Number(a.price) ? b : a));
+}
+
+/** Kart ve listede gösterilecek başlangıç seçeneği: adet ve fiyat. */
+export function getStartingOffer(product) {
+  const start = getStartingVariant(product?.variants);
+  return start ? { quantity: Number(start.quantity), price: Number(start.price) } : null;
+}
+
+/** Sipariş butonunun üstündeki tek satırlık mesaj özeti. */
+export function buildOrderSummary({ product, variant, designChoice }) {
+  return [
+    product.name,
+    variant.model,
+    variant.size,
+    `${formatQuantity(variant.quantity)} adet`,
+    formatPrice(variant.price),
+    designChoice === 'file-ready' ? 'Dosyam hazır' : 'Tasarım desteği istiyorum',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }

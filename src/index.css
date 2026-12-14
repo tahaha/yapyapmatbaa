@@ -52,6 +52,24 @@
   --font-sans: var(--font-manrope);
 }
 
+/* "Kâğıt ve mürekkep" (DESIGN.md, C6). Değerler DESIGN.md frontmatter'ı ile aynı tutulur;
+   tests/designTokens.test.js bunu denetler. Kullanım: bg-paper, text-ink, text-proof-red ... */
+@theme {
+  --color-paper: #F5F2EC;
+  --color-card: #FFFFFF;
+  --color-ink: #1C2230;
+  --color-ink-muted: #4A4F5A;
+  --color-rule-soft: #CFC8BA;
+  --color-rule-control: #8C8576;
+  --color-proof-red: #C23B22;
+  --color-proof-red-deep: #9C2F1B;
+  --color-whatsapp-icon: #178A45;
+  --color-whatsapp-icon-on-ink: #25D366;
+
+  /* Manrope 900 yüklenmiyor; font-black 800 olarak çizilir. */
+  --font-weight-black: 800;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -67,11 +85,7 @@ body {
   font-family: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
-::selection {
-  background: #17c964;
-  color: #071b2b;
-}
-
+/* Yalnız admin giriş ekranları için (AdminApp.jsx). Müşteri tarafında kullanılmaz (DESIGN.md: ızgara yok). */
 .hero-grid {
   background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
@@ -79,28 +93,9 @@ body {
   background-position: center top;
 }
 
-.hero-glow {
-  background: rgba(23, 201, 100, 0.18);
-  filter: blur(90px);
-}
-
-.cta-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.cta-shine::after {
-  content: '';
-  position: absolute;
-  inset: -80% auto -80% -35%;
-  width: 22%;
-  transform: rotate(20deg);
-  background: rgba(255, 255, 255, 0.32);
-  transition: left 0.55s ease;
-}
-
-.cta-shine:hover::after {
-  left: 120%;
+::selection {
+  background: #17c964;
+  color: #071b2b;
 }
 
 @media (prefers-reduced-motion: reduce) {

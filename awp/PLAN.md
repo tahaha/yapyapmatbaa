@@ -16,7 +16,7 @@
 | Durum | WP'ler |
 |---|---|
 | Sürüyor | — |
-| İncelemede | WP-14 R2 denetimi (A'nın ertesi gün review'u bekleniyor) · WP-10 WhatsApp |
+| İncelemede | WP-14 R2 denetimi (A'nın ertesi gün review'u bekleniyor) |
 | Hazır | WP-05 Alan adı |
 | Karar bekliyor | — |
 | Dış onay bekliyor | WP-05 (alan adı) |
@@ -72,8 +72,8 @@ Kodda zaten verilmiş kararlar (D-10…D-14): backend yok / GitHub Pages · veri
 | WP-21 | Şifre değiştirmeyi doğrula | build | 2 | Yeni şifre yayından sonra her cihazda geçerli | WP-14 |
 | WP-22 | Admin içerik yönetimi testleri | build | 2 | Admin düzenlemeleri testlerle sabit | WP-12 |
 | WP-23 | AdminApp.jsx bölme keşfi | explore | 2 | Bölünüp bölünmeyeceğine karar | WP-22 |
-| WP-24a | Tasarım temeli ve ortak kabuk (C6) | build · S · R1 | 2 | Renk ve yazı değerleri tek yerde; header, footer, çerez bandı yeni sistemde | WP-10 |
-| WP-24b | Ürün sayfalarına yeni tasarım | build · S · R1 | 2 | Adetli fiyat, karartmasız fotoğraf, altta sabit sipariş çubuğu | WP-24a |
+| WP-24a | Tasarım temeli ve ortak kabuk (C6) | build · S · R1 | 2 | Renk ve yazı değerleri tek yerde; header, footer, çerez bandı yeni sistemde | — |
+| WP-24b | Ürün sayfalarına yeni tasarım | build · S · R1 | 2 | Adetli fiyat, karartmasız fotoğraf, altta sabit sipariş çubuğu | WP-24a, WP-10 |
 | WP-24c | Ana sayfaya yeni tasarım | build · S · R1 | 2 | İlk ekranda gerçek işler, adetli fiyat, teslim süresi, ücretsiz tasarım | WP-24a |
 | WP-40 | Kendi alan adına geçiş | build | 4 | Site kendi alan adında HTTPS ile açılır | WP-05, WP-12 |
 | WP-41 | Canlı yayın kontrolü | build | 4 | Kendi alan adında uçtan uca kontrol | WP-10, WP-12, WP-20, WP-40 |
@@ -106,7 +106,8 @@ flowchart LR
   WP14 --> WP21
   WP00 --> WP20 --> WP41
   WP12 --> WP22 --> WP23
-  WP10 --> WP24a --> WP24b
+  WP24a --> WP24b
+  WP10 --> WP24b
   WP24a --> WP24c
   WP12 --> WP41
   WP05 --> WP40

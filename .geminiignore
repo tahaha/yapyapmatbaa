@@ -1,0 +1,5 @@
+# Gemini'ye gönderilmeyecek dosyalar (gerçek veri, gizli bilgi, üretilen çıktı)
+public/site-data.json
+.env*
+dist/
+node_modules/

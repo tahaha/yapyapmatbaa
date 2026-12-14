@@ -34,6 +34,7 @@ Açık karar yok.
 | D-03 | Ayrı önizleme ortamı gerekli mi? | Hayır; yerelde `pnpm build && pnpm preview` | WP-00 |
 | D-15 | Şema doğrulaması hangi kütüphaneyle? | ajv 8.20.0, sadece devDependency | WP-11 |
 | D-16 | Yeni tasarım canlıya nasıl çıksın? | PR'lar design/c6 ara dalında toplanır, üçü bitince tek seferde main'e | WP-24a/b/c |
+| D-17 | Yayın öncesi şema doğrulaması tarayıcıda nasıl? | Build sırasında ajv standalone ile üretilen doğrulayıcı (Vite eklentisi); ajv dev'de kalır | WP-12 |
 
 Kodda zaten verilmiş kararlar (D-10…D-14): backend yok / GitHub Pages · veri repoya commit edilen JSON · sipariş WhatsApp'tan · React+Vite+Tailwind · istemci tarafı admin girişi.
 

@@ -84,6 +84,14 @@ decisions:
     origin: new
     blocks: [WP-24a, WP-24b, WP-24c]
 
+  - id: D-17
+    question: "Yayından önce site-data.json tarayıcıda şemaya göre nasıl doğrulansın?"
+    default: "build sırasında üretilen doğrulayıcı"
+    status: decided
+    decision: "Şemadan build sırasında ajv standalone ile doğrulama kodu üretilir (Vite eklentisi, sanal modül); ajv devDependency kalır, repoya üretilmiş dosya girmez"
+    origin: new
+    blocks: [WP-12]
+
 work_packages:
 
   # ---------- Dalga 0 · Temel ----------
@@ -331,13 +339,18 @@ work_packages:
     risk: R2
     critical: hard
     depends_on: [WP-11, WP-14]
-    decisions: []
+    decisions: [D-17]
     scope:
       - src/AdminApp.jsx
       - src/lib/githubClient.js
       - src/data/publishedData.js
       - src/data/*Store.js
       - build/seoPlugin.js
+      - build/siteDataValidatorPlugin.js
+      - src/data/siteData.js
+      - vite.config.js
+      - vitest.config.js
+      - tests/
     outcome: Admin'in yaptığı ürün/fiyat/içerik değişikliği "Siteyi Yayınla" ile birkaç dakika içinde tüm ziyaretçilere ve SEO sayfalarına yansır.
     acceptance:
       - "Yayınla, şemaya uyan public/site-data.json dosyasını main'e commit eder (githubClient mock'lu test)."

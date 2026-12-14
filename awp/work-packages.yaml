@@ -312,12 +312,13 @@ work_packages:
     reviewer: "A (ertesi gün, taze gözle) + review agent"
     sessions_est: 1
     sessions_actual: 1
-    status: in_review
+    status: done
     detail: full
     origin: existing
     evidence:
       - "pnpm test: 23/23 yeşil (tests/admin-auth.test.js 13 test; düzeltmeden önce kırmızı olan 3 test sonra yeşil)"
       - "Review agent (2026-12-04): onay; 5 acceptance maddesi karşılandı"
+      - "A review (2026-12-14): onay, WP kapatıldı"
     pr: 3
     note: "R2: yetki + dış yan etki (repoya yazma). Tek kişilik ekip; reviewer aynı kişi, ertesi gün. Kabul edilen risk (review bulgu 1): token localStorage'da kalır, sadece Çıkış Yap siler; sekme çıkışsız kapanırsa aynı tarayıcıya erişen biri yazabilir. Token'ı sessionStorage'a taşımak yeni karar gerektirir; Ayarlar'a 'paylaşılan bilgisayarda mutlaka Çıkış Yap' uyarısı eklendi. Açık not: (2) D-02 kapsamı/süresi teknik olarak denetlenmiyor, sadece anlatılıyor. Düzeltilen notlar: (3) zayıf test yerine console spy testi; (5) localStorage yazılamazsa da token siliniyor, çıkış try/finally ile her durumda ekranı kapatıyor. Şema doğrulaması olmadan yayın: WP-12."
 

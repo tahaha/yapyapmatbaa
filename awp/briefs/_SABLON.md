@@ -1,6 +1,6 @@
 # WP-xx · <başlık>
 
-> Bu talimatı Claude yazdı, Antigravity uygular. Önce kökteki `AGENTS.md` kurallarını oku.
+> Bu talimatı Claude yazdı, Gemini uygular. Önce kökteki `AGENTS.md` kurallarını oku.
 
 ## Branch
 - Taban dal: `<main | design/...>`
@@ -30,7 +30,7 @@ Sadece bunlar:
 ## Yapma
 - <bu işe özel yasaklar>
 
-## Rapor (Antigravity doldurur)
+## Rapor (Gemini son mesajında doldurur)
 - Değişen dosyalar:
 - Eklenen testler:
 - `pnpm test` sonucu:

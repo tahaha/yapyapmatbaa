@@ -1,6 +1,6 @@
-# yapyapmatbaa · Uygulayıcı agent kuralları (Antigravity)
+# yapyapmatbaa · Uygulayıcı agent kuralları (Gemini CLI)
 
-Bu projede işi Claude planlar ve inceler, sen (Antigravity) uygularsın.
+Bu projede işi Claude planlar ve inceler, sen (Gemini) uygularsın. Seni Claude terminalden çalıştırır.
 Görevin her zaman `awp/briefs/` altındaki bir talimat dosyasıdır. Talimat yoksa kod yazma.
 
 Proje: matbaa için statik katalog sitesi. React 19 + Vite 8 + Tailwind 4, pnpm. Backend yok, GitHub Pages.
@@ -8,12 +8,12 @@ Proje: matbaa için statik katalog sitesi. React 19 + Vite 8 + Tailwind 4, pnpm.
 ## Çalışma şekli
 
 1. Sana verilen talimatı (`awp/briefs/WP-xx.md`) baştan sona oku. "Bağlam" bölümündeki dosyaları da oku.
-2. Talimatta adı geçen branch'e geç. Yoksa `main` değil, talimattaki taban daldan aç.
+2. Branch'i Claude açmıştır. Branch değiştirme, git komutu çalıştırma (sadece `git status` ve `git diff` serbest).
 3. Önce testleri yaz (`tests/`), çalıştır ve başarısız olduklarını gör. Sonra kodu yaz.
 4. Adımları talimattaki sırayla uygula. Kendi fikrinle ek özellik, refactor ya da "iyileştirme" ekleme.
 5. Bitince çalıştır: `pnpm test` ve `pnpm build`. İkisi de geçmeli.
-6. Commit at (mesaj: `WP-xx: <kısa açıklama>`). Push etme, PR açma; onu Claude yapar.
-7. Talimatın sonundaki "Rapor" bölümünü doldurarak kısa bir özet ver.
+6. Commit, push ve PR yapma; onları Claude yapar.
+7. Son mesajın, talimatın sonundaki "Rapor" bölümünün doldurulmuş hali olsun.
 
 ## Kesin kurallar
 

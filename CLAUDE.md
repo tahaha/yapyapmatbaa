@@ -21,6 +21,18 @@ Bu projede iş, `awp/work-packages.yaml` içindeki Work Package'lar (WP) üzerin
 8. Branch adı: `wp/<WP-id>-<kısa-ad>`.
 9. Oturum sonunda `awp/work-packages.yaml` içinde WP'nin `status` ve `sessions_actual` alanlarını güncelle.
 
+### Claude + Antigravity iş bölümü
+
+Kodu Antigravity yazar; Claude planlar, talimat yazar ve inceler.
+
+1. Claude WP'yi okur, plan yazar, onay alır.
+2. Claude `awp/briefs/_SABLON.md` şablonuyla `awp/briefs/WP-xx.md` talimatını yazar ve branch'i açar. Kural dosyası: `AGENTS.md`.
+3. Kullanıcı Antigravity'ye "`awp/briefs/WP-xx.md` talimatını uygula" der.
+4. Claude diff'i ve Rapor bölümünü kontrol eder, `pnpm test` ve `pnpm build` çalıştırır, R1/R2'de `reviewer` agent'ı çalıştırır. Sorun varsa aynı dosyaya "Düzeltme" bölümü ekler.
+5. Temizse Claude push eder, PR açar ve `work-packages.yaml` dosyasını günceller.
+
+Claude bu düzende ürün kodunu kendisi yazmaz; küçük düzeltmeler için bile önce kullanıcıya sorar.
+
 ### Review
 
 - Review agent: R1/R2 WP'lerde `reviewer` agent'ı (`.claude/agents/reviewer.md`) WP id'siyle çalıştırılır; küçük işlerde `/code-review` da yeterli.

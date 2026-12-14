@@ -356,7 +356,7 @@ work_packages:
     reviewer: "A (ertesi gün, taze gözle) + review agent"
     sessions_est: 2
     sessions_actual: null
-    status: backlog
+    status: ready
     detail: full
     origin: existing
     evidence: []
